@@ -1,0 +1,17 @@
+title: Game Audio Manager
+description: アプリ・ゲームごとの音声出力先を自動で維持する Windows トレイ常駐アプリ
+theme: jekyll-theme-minimal
+lang: ja
+# Only the public pages are published; the design and verification notes stay
+# out of the generated site.
+exclude:
+  - audio-output-investigation.md
+  - audio-policy-api.md
+  - dotnet-migration.md
+  - msix-verification.md
+  - performance.md
+  - shiren6.md
+  - store-listing.md
+  - store-submission.md
+  - superpowers
+  - images
