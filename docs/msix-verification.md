@@ -12,7 +12,7 @@
 ただし MSIX を配布形態にするには、**アプリ側の作り直しが必要な点が 3 つ**見つかった
 （自動起動・設定の保存先・既存 EXE 版との単一インスタンス衝突）。
 
-一方、**署名済み MSIX の実インストールと WACK はこの環境では実行できていない**（管理者権限が必要）。
+一方、**署名済み MSIX の実インストールと WACK は 2026-11-29 に管理者権限で実施し、どちらも成功した**。
 ストア提出の可否を左右する非公開 API の扱いも、ストアポリシー 10.2.8 が
 「サポートされない方法での未文書化 API の使用」を禁じる形で残っており、**個別判断**になる。
 **「MSIX ならストアに出せる」とは言えない。**
@@ -26,8 +26,8 @@
 | ログオン時の自動起動 | ✅ `StartupTask` へ移行して実測済み（#58。Run キーは仮想化されて効かない） |
 | 設定ファイルの扱い | ✅ LocalState に統一し、EXE 版から初回取り込み（#58） |
 | EXE 版との共存 | ✅ ミューテックスを分離し、同時起動できることを実測（#58） |
-| 署名済み MSIX のインストール | ❌ 未検証（証明書の信頼に管理者権限が必要） |
-| WACK | ❌ 未実行（`appcert.exe` が管理者権限を要求） |
+| 署名済み MSIX のインストール | ✅ 成功（`LocalMachine\TrustedPeople` への登録で `0x800B0109` を解消） |
+| WACK | ✅ 総合 PASS（24 テスト中 FAIL は任意 1 件のみ／後述） |
 | ストアポリシー（非公開 API） | ⚠️ 未確定（条文は「unsupported ways」を禁止。前例あり／下記） |
 
 ## 検証環境
@@ -43,9 +43,8 @@
 
 ## 測定方法
 
-署名済み MSIX のインストールは、証明書を信頼させる操作に管理者権限が必要で、この環境では
-実行できない（理由は「未検証の項目」に記載）。代わりに **開発者モードのルーズ登録**
-（`Add-AppxPackage -Register <レイアウト>\AppxManifest.xml`）を使った。
+本体の挙動は **開発者モードのルーズ登録**（`Add-AppxPackage -Register <レイアウト>\AppxManifest.xml`）で
+実測し、署名済みパッケージのインストールと WACK は別途 管理者権限で実施した（後述）。
 これは署名検証を伴わないが、**パッケージ ID を持つ本物のパッケージ実行**になり、
 アプリコンテナ・レジストリ仮想化・ファイル仮想化・AUMID 起動は本番と同じ経路を通る。
 
@@ -210,9 +209,7 @@ Publisher を実値にしたため、`scripts/pack-msix.ps1` の既定値も同�
 
 | 項目 | 状態 | 理由 |
 | --- | --- | --- |
-| 署名済み MSIX の実インストール（0x800B0109 の解消） | 未検証 | 署名のルート証明書を信頼させる操作に管理者権限が必要。非昇格セッションでは実行できない |
 | 未署名 MSIX の `Add-AppxPackage -AllowUnsigned` | 不可 | 公式ドキュメントに、実行ファイルを含む未署名パッケージは**管理者権限が必要**と明記されている。加えてマニフェストに特別な OID が必要（実測では `0x80073D2C`） |
-| WACK（Windows App Certification Kit） | 未実行 | `appcert.exe` の起動自体が管理者権限を要求（`要求された操作には管理者特権が必要です`） |
 | OS 再起動後の設定反映 | 未検証 | 検証セッションを再起動できない |
 | `StartupTask` のログオン時実際の起動 | 未検証 | 有効化（`State=2`）までは実測したが、サインアウト/再起動できないため実際の自動起動は未確認 |
 
@@ -222,26 +219,58 @@ Publisher を実値にしたため、`scripts/pack-msix.ps1` の既定値も同�
 > package will contain executable content; so you'll need to run PowerShell as administrator.
 > — [Create an unsigned MSIX package](https://learn.microsoft.com/en-us/windows/msix/package/unsigned-package)（2026-04-15 更新）
 
-## 管理者権限で実行してもらう手順（残作業）
+## 署名済み MSIX と WACK の実測（2026-11-29・管理者権限で実施）
 
-以下は**管理者 PowerShell** で実行する。実行後に結果を Issue #39 へ追記する。
+本番と同じ Identity（`CN=2F14A66E-02DF-43E2-93E0-5C5900B38D2E`）の自己署名証明書で署名し、
+管理者権限で信頼登録 → インストール → 起動確認 → WACK まで通した。
+
+### インストール
+
+| 手順 | 結果 |
+| --- | --- |
+| 証明書の信頼 | ✅ `Cert:\LocalMachine\TrustedPeople` への登録**だけで成功**（`Root` は不要） |
+| `signtool verify /pa` | ✅ `Successfully verified`（信頼登録後） |
+| `Add-AppxPackage` | ✅ `tonbiattack.GameAudioManager_2.0.0.0_x64__e28ksxe3fc9w4` |
+| SignatureKind | `Developer`（サイドロード。ストア配布時は `Store` になる） |
+| インストール先 | `C:\Program Files\WindowsApps\tonbiattack.GameAudioManager_2.0.0.0_x64__e28ksxe3fc9w4` |
+| 起動（AUMID） | ✅ ウィンドウ表示・トレイ常駐 |
+| 設定 | ✅ 本番 PFN の `LocalState` に EXE 版から取り込み |
+| 自動起動 | ✅ トグルで `State=2`、解除で `State=0` |
+| 音声デバイス | ✅ 既定デバイスが選択肢に列挙され、「利用できません」の表示なし |
+
+以前ブロックしていた `0x800B0109` は、**`Cert:\CurrentUser\TrustedPeople` では不足**で、
+`LocalMachine\TrustedPeople` に入れて解消した。
+
+### WACK
 
 ```powershell
-# 1. 署名済み MSIX のインストール検証（自己署名でよい。配布用ではない）
-./scripts/make-test-msix.ps1 -CreateDevCertificate
-# 表示された thumbprint を控える
-Export-Certificate -Cert Cert:\CurrentUser\My\<thumbprint> -FilePath $env:TEMP\gam-dev.cer
-Import-Certificate -FilePath $env:TEMP\gam-dev.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople
-# 管理者ではなく通常の PowerShell で
-Add-AppxPackage -Path .\artifacts\GameAudioManager.msix
-Get-AppxPackage tonbiattack.GameAudioManager | Remove-AppxPackage
-Get-ChildItem Cert:\LocalMachine\TrustedPeople | Where-Object Subject -eq 'CN=GameAudioManager-Dev' | Remove-Item
-
-# 2. WACK（インストール済みの MSIX に対して実行）
 & 'C:\Program Files (x86)\Windows Kits\10\App Certification Kit\appcert.exe' reset
 & 'C:\Program Files (x86)\Windows Kits\10\App Certification Kit\appcert.exe' test `
-    -packagepath .\artifacts\GameAudioManager.msix -reportoutputpath .\artifacts\wack-report.xml
+    -appxpackagepath .\artifacts\GameAudioManager.msix -reportoutputpath .\artifacts\wack-report.xml
 ```
+
+| 項目 | 結果 |
+| --- | --- |
+| `OVERALL_RESULT` | ✅ **PASS** |
+| テスト数 | 24（PASS 23 / FAIL 1。FAIL は**任意テスト**） |
+| ツール | Windows App Certification Kit 10.0.26100.9457 |
+| 対象 | `tonbiattack.GameAudioManager` 2.0.0.0 / Centennial / x64 |
+| 実施日 | 2026-11-29 |
+| レポート | [`docs/compliance/wack-report-2026-11-29.xml`](compliance/wack-report-2026-11-29.xml) |
+
+FAIL した 1 件:
+
+- **ブロック済みの実行可能ファイル（`OPTIONAL=TRUE`）** — `GameAudioManager.exe` 内の文字列
+  （`bash` / `cmd` / `Reg` など）と `CreateProcessW` / `ShellExecuteW` への参照を検出したもの。
+  自己完結・単一ファイルの .NET ランタイムを同梱しているための**誤検出**で、実際にそれらを
+  起動する実装は無い。任意テストなので総合結果には影響しない。
+
+初回実行では **アプリ リソース（`OPTIONAL=TRUE`）** も FAIL していた。原因は
+`<uap:DefaultTile Wide310x150Logo="Assets\Square150x150Logo.png" />` で、310×150 の枠に
+150×150 の画像を指定していたこと。ワイドタイルの指定を削除して再実行し、PASS になった。
+
+> `appcert.exe` の引数は `-packagepath` ではなく **`-appxpackagepath`**。
+> 間違えると「有効なアプリ パッケージ ファイル名またはパッケージの完全名を指定する必要があります」で失敗する。
 
 ## Store ポリシー（非公開 API）
 
@@ -356,3 +385,4 @@ Get-ChildItem Cert:\LocalMachine\TrustedPeople | Where-Object Subject -eq 'CN=Ga
 | `src/GameAudioManager.Core/Startup/StartupRegistration.cs` | 自動起動の抽象化と `HKCU\Run` 実装 |
 | `src/GameAudioManager.App/Startup/StartupTaskRegistration.cs` | MSIX の `StartupTask` 実装（WinRT） |
 | `src/GameAudioManager.Core/Configuration/SettingsMigration.cs` | EXE 版からの設定取り込み |
+

@@ -24,10 +24,10 @@ MSIX の実測結果と配布方式の決定は [docs/msix-verification.md](msix
 | EXE 版との共存 | ✅ ミューテックスを分離し、同時起動できることを実測 |
 | トレイ常駐・単一インスタンス | ✅ 実測済み（チャネルごとにミューテックスを分離） |
 | ログオン時の自動起動 | ✅ `uap5:StartupTask` へ移行して実測（有効化で `State=2`、再起動後も維持。Windows 側で無効化された場合はメッセージ表示） |
-| 署名済み MSIX のインストール | ❌ 未実施（証明書の信頼に管理者権限が必要） |
-| Windows App Certification Kit | ❌ 未実施（`appcert.exe` が管理者権限を要求） |
-| ストア掲載素材 | 🟡 下書きあり（本ドキュメント） |
-| プライバシーポリシー | 🟡 下書きあり（本ドキュメント。10.5.1 により Desktop Bridge 製品は必須） |
+| 署名済み MSIX のインストール | ✅ 2026-11-29 実施（`LocalMachine\TrustedPeople` で `0x800B0109` を解消） |
+| Windows App Certification Kit | ✅ 2026-11-29 実施（総合 PASS。任意 1 件のみ FAIL） |
+| ストア掲載素材 | ✅ 確定（説明文・スクリーンショット4枚・300×300 アイコン） |
+| プライバシーポリシー | ✅ `PRIVACY.md`（10.5.1 により Desktop Bridge 製品は必須） |
 
 ## 2. インストール検証の手順（所有者が実行）
 
@@ -224,8 +224,8 @@ audio that is already playing does not move automatically.
 - [x] ストア掲載アイコン（300×300）の用意
 - [x] プライバシーポリシーの用意（[PRIVACY.md](../PRIVACY.md)）
 - [x] CI で MSIX を生成し、PR ごとにパッケージ生成を検証
-- [ ] 署名済み MSIX のインストール検証（**管理者権限が必要**）
-- [ ] Windows App Certification Kit の実行と結果記録（**管理者権限が必要**）
+- [x] 署名済み MSIX のインストール検証（2026-11-29 実施。`LocalMachine\TrustedPeople` で成功）
+- [x] Windows App Certification Kit の実行と結果記録（2026-11-29、総合 PASS）
 - [ ] 非公開 API 利用のストアポリシー確認（10.2.8 の「unsupported ways」に当たるかは**未確定**。
       提出時の個別判断。EarTrumpet の前例あり）
 - [ ] Partner Center での入力と申請（**所有者の作業**。手順は store-submission.md）

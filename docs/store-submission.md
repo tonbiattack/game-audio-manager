@@ -137,8 +137,9 @@ Implementation notes:
 - [ ] 300×300 のアイコンがある（`docs/images/store/store-icon-300.png`）
 - [ ] プライバシー URL が公開されている（`PRIVACY.md`）
 - [ ] `runFullTrust` の理由と Notes for certification を貼った
-- [ ] 管理者権限で署名済み MSIX をインストールし、起動・音声制御・アンインストールを確認した
-- [ ] WACK を実行し、レポートを保存した（`appcert.exe`）
+- [x] 署名済み MSIX のインストール・起動・自動起動・アンインストールを確認（2026-11-29 実施。
+      詳細は [msix-verification.md](msix-verification.md)）
+- [x] WACK を実行し、レポートを保存（2026-11-29、総合 PASS。任意 1 件のみ FAIL）
 
 ### 署名済み MSIX と WACK（管理者権限）
 
@@ -155,7 +156,7 @@ Get-AppxPackage tonbiattack.GameAudioManager | Remove-AppxPackage
 # 管理者 PowerShell で WACK
 & 'C:\Program Files (x86)\Windows Kits\10\App Certification Kit\appcert.exe' reset
 & 'C:\Program Files (x86)\Windows Kits\10\App Certification Kit\appcert.exe' test `
-    -packagepath .\artifacts\GameAudioManager.msix -reportoutputpath .\artifacts\wack-report.xml
+    -appxpackagepath .\artifacts\GameAudioManager.msix -reportoutputpath .\artifacts\wack-report.xml
 ```
 
 ## 5. 提出後の運用
