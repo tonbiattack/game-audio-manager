@@ -1,0 +1,785 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml-stylesheet type='text/xsl' href='C:\ProgramData\Windows App Certification Kit\results.xsl'?>
+<REPORT xml:lang="ja-JP" OVERALL_RESULT="PASS" VERSION="10.0.26100.9457" LATEST_VERSION="" UPDATE_DOWNLOAD_URL="" TOOLSET_ARCHITECTURE="x64" SecureBoot="FALSE" APP_TYPE="Centennial" PUBLISHER_DISPLAY_NAME="CN=2F14A66E-02DF-43E2-93E0-5C5900B38D2E" APP_NAME="tonbiattack.GameAudioManager" APP_VERSION="2.0.0.0" OSVERSION="10.0.26300.0" OS="Microsoft Windows 11 Pro" PER_USER_APPLICATION="" PARTIAL_RUN="FALSE" LCID="1041" X64_ONLY="TRUE" VALIDATION_TYPE="CommandLine" ReportGenerationTime="2026/11/29 14:15:38" ID="06a45e6a848b6fc549cc71f9c04a75f3">
+  <REQUIREMENTS>
+    <REQUIREMENT NUMBER="3" TITLE="デジタル署名されたファイルのテスト" RATIONALE="Authenticode デジタル署名により、正規のソフトウェアであることを確認できます。また、ウイルス感染などによりファイルが改ざんされたかどうかを検出できます。">
+      <TEST INDEX="2" NAME="署名されたドライバーおよび実行可能ファイルのインストール" DESCRIPTION="署名されたドライバーおよび実行可能ファイルをインストールします。" EXECUTIONTIME="00h:00m:00s.87ms" OPTIONAL="TRUE">
+        <MESSAGES />
+        <RESULT><![CDATA[PASS]]></RESULT>
+      </TEST>
+    </REQUIREMENT>
+    <REQUIREMENT NUMBER="6" TITLE="ユーザー アカウント制御 (UAC) のテスト" RATIONALE="大部分のアプリケーションでは、実行時に管理者権限を要求せず、標準ユーザーとして問題なく実行できるようにします。Windows アプリケーションでは、マニフェスト (埋め込みまたは外部) を用意して実行レベルを定義し、アプリケーションの実行に必要な権限を OS に通知できるようにする必要があります。">
+      <TEST INDEX="11" NAME="ユーザー アカウント制御の実行レベル" DESCRIPTION="Windows® アプリケーションでは、マニフェスト (埋め込みまたは外部) を用意して実行レベルを定義し、アプリケーションの実行に必要な権限を OS に通知できるようにする必要があります。" EXECUTIONTIME="00h:00m:00s.80ms" OPTIONAL="TRUE">
+        <MESSAGES />
+        <RESULT><![CDATA[PASS]]></RESULT>
+      </TEST>
+    </REQUIREMENT>
+    <REQUIREMENT NUMBER="12" TITLE="パッケージの準拠のテスト" RATIONALE="パッケージは、Microsoft Store のコンプライアンス規則を満たしていません。">
+      <TEST INDEX="77" NAME="アプリケーション数" DESCRIPTION="1 つのパッケージで、マニフェスト内に複数のアプリを定義することはできません。" EXECUTIONTIME="00h:00m:00s.77ms" OPTIONAL="TRUE">
+        <MESSAGES />
+        <RESULT><![CDATA[PASS]]></RESULT>
+      </TEST>
+      <TEST INDEX="31" NAME="アプリ マニフェスト" DESCRIPTION="アプリ マニフェストには、すべての必須フィールドに有効なエントリを含める必要があります。" EXECUTIONTIME="00h:00m:00s.84ms" OPTIONAL="FALSE">
+        <MESSAGES />
+        <RESULT><![CDATA[PASS]]></RESULT>
+      </TEST>
+      <TEST INDEX="87" NAME="ファイル関連付けの動詞" DESCRIPTION="登録されているファイル関連付けの動詞がインストールされていないことを確認する、レジストリの検証。" EXECUTIONTIME="00h:00m:00s.75ms" OPTIONAL="TRUE">
+        <MESSAGES />
+        <RESULT><![CDATA[PASS]]></RESULT>
+      </TEST>
+      <TEST INDEX="86" NAME="レジストリ チェック" DESCRIPTION="ドライバーがインストールされていないこと、および NT サービスがインストールされていないことを確認する、レジストリの検証。" EXECUTIONTIME="00h:00m:00s.76ms" OPTIONAL="TRUE">
+        <MESSAGES />
+        <RESULT><![CDATA[PASS]]></RESULT>
+      </TEST>
+      <TEST INDEX="91" NAME="エンタープライズ機能" DESCRIPTION="パッケージにエンタープライズ専用の機能が含まれているかどうかを確認してください。" EXECUTIONTIME="00h:00m:00s.74ms" OPTIONAL="FALSE">
+        <MESSAGES />
+        <RESULT><![CDATA[PASS]]></RESULT>
+      </TEST>
+      <TEST INDEX="90" NAME="リソース パッケージ" DESCRIPTION="リソース パッケージに PE ファイルが含まれているかどうか確認してください。" EXECUTIONTIME="00h:00m:00s.71ms" OPTIONAL="FALSE">
+        <MESSAGES />
+        <RESULT><![CDATA[PASS]]></RESULT>
+      </TEST>
+    </REQUIREMENT>
+    <REQUIREMENT NUMBER="14" TITLE="Windows セキュリティ機能のテスト" RATIONALE="アプリケーションは Windows セキュリティ機能をオプトインする必要があります。">
+      <TEST INDEX="70" NAME="禁止されたファイルのアナライザー" DESCRIPTION="安全でない既知のファイルを検出するアプリケーションの分析" EXECUTIONTIME="00h:00m:00s.71ms" OPTIONAL="FALSE">
+        <MESSAGES />
+        <RESULT><![CDATA[PASS]]></RESULT>
+      </TEST>
+      <TEST INDEX="62" NAME="プライベート コード署名" DESCRIPTION="アプリで、プライベート コード署名キー ファイルをパッケージしないでください。" EXECUTIONTIME="00h:00m:00s.74ms" OPTIONAL="FALSE">
+        <MESSAGES />
+        <RESULT><![CDATA[PASS]]></RESULT>
+      </TEST>
+    </REQUIREMENT>
+    <REQUIREMENT NUMBER="19" TITLE="アプリ マニフェスト リソースのテスト" RATIONALE="アプリ パッケージ マニフェストには、アプリ パッケージング仕様とアプリ マニフェスト スキーマに従って、resources.pri ファイル内で定義された有効なリソースを含める必要があります。">
+      <TEST INDEX="45" NAME="アプリ リソース" DESCRIPTION="パッケージには resources.pri ファイル内で定義された有効なリソースを含める必要があります。" EXECUTIONTIME="00h:00m:00s.70ms" OPTIONAL="TRUE">
+        <MESSAGES />
+        <RESULT><![CDATA[PASS]]></RESULT>
+      </TEST>
+      <TEST INDEX="61" NAME="ブランド化" DESCRIPTION="アプリで、Windows SDK サンプルまたは Visual Studio によってパックされた既定のイメージを使用しないでください。" EXECUTIONTIME="00h:00m:00s.86ms" OPTIONAL="FALSE">
+        <MESSAGES />
+        <RESULT><![CDATA[PASS]]></RESULT>
+      </TEST>
+    </REQUIREMENT>
+    <REQUIREMENT NUMBER="20" TITLE="デバッグ構成のテスト" RATIONALE="アプリによるデバッグ バイナリのインストールは禁止されています。">
+      <TEST INDEX="46" NAME="デバッグの構成" DESCRIPTION="アプリによるデバッグ バイナリのインストールは禁止されています。" EXECUTIONTIME="00h:00m:00s.78ms" OPTIONAL="TRUE">
+        <MESSAGES />
+        <RESULT><![CDATA[PASS]]></RESULT>
+      </TEST>
+    </REQUIREMENT>
+    <REQUIREMENT NUMBER="23" TITLE="アプリ機能テスト" RATIONALE="特殊用途の機能を宣言するパッケージでは、オンボード プロセス時に理由を指定する必要があります。">
+      <TEST INDEX="52" NAME="特殊用途の機能" DESCRIPTION="特殊用途の機能を宣言するパッケージでは、オンボード プロセス時に理由を指定する必要があります。" EXECUTIONTIME="00h:00m:00s.73ms" OPTIONAL="FALSE">
+        <MESSAGES />
+        <RESULT><![CDATA[PASS]]></RESULT>
+      </TEST>
+    </REQUIREMENT>
+    <REQUIREMENT NUMBER="24" TITLE="Windows ランタイム メタデータの検証" RATIONALE="メタデータは、すべての生成ソースにわたって整合性および一貫性を維持している必要があります。">
+      <TEST INDEX="56" NAME="ExclusiveTo 属性" DESCRIPTION="クラスは、別のクラスに対して ExclusiveTo とマークされたインターフェイスを実装してはなりません。" EXECUTIONTIME="00h:00m:06s.10ms" OPTIONAL="FALSE">
+        <MESSAGES />
+        <RESULT><![CDATA[PASS]]></RESULT>
+      </TEST>
+      <TEST INDEX="57" NAME="型のロケーション" DESCRIPTION="一致する名前空間が最も長いメタデータ ファイル内に、型が定義されている必要があります。" EXECUTIONTIME="00h:00m:00s.76ms" OPTIONAL="FALSE">
+        <MESSAGES />
+        <RESULT><![CDATA[PASS]]></RESULT>
+      </TEST>
+      <TEST INDEX="55" NAME="型名の大文字小文字の区別" DESCRIPTION="名前空間および型名は、大文字/小文字の違いだけで異なるものにすることはできません。" EXECUTIONTIME="00h:00m:00s.73ms" OPTIONAL="FALSE">
+        <MESSAGES />
+        <RESULT><![CDATA[PASS]]></RESULT>
+      </TEST>
+      <TEST INDEX="54" NAME="型名の正確性" DESCRIPTION="システム型に限り、Windows 名前空間に存在できます。グローバル名前空間には、どの型も存在できません。" EXECUTIONTIME="00h:00m:00s.71ms" OPTIONAL="FALSE">
+        <MESSAGES />
+        <RESULT><![CDATA[PASS]]></RESULT>
+      </TEST>
+      <TEST INDEX="58" NAME="一般的なメタデータ正確性" DESCRIPTION="メタデータ ファイルは、有効かつ正確であるためにさまざまな要件を満たしている必要があります。" EXECUTIONTIME="00h:00m:06s.04ms" OPTIONAL="TRUE">
+        <MESSAGES />
+        <RESULT><![CDATA[PASS]]></RESULT>
+      </TEST>
+      <TEST INDEX="53" NAME="プロパティ" DESCRIPTION="書き込み専用およびインデクサー プロパティを使用できない可能性があります。対応する getter メソッドと setter メソッドの型が一致している必要があります。" EXECUTIONTIME="00h:00m:00s.74ms" OPTIONAL="FALSE">
+        <MESSAGES />
+        <RESULT><![CDATA[PASS]]></RESULT>
+      </TEST>
+    </REQUIREMENT>
+    <REQUIREMENT NUMBER="25" TITLE="パッケージのサニティ テスト" RATIONALE="アプリ パッケージのコンテンツを検証して、正確性を確認します。">
+      <TEST INDEX="89" NAME="アーカイブ ファイルの使用量" DESCRIPTION="パッケージのアーカイブ ファイル内に PE ファイルを含めることはできません。" EXECUTIONTIME="00h:00m:00s.74ms" OPTIONAL="TRUE">
+        <MESSAGES />
+        <RESULT><![CDATA[PASS]]></RESULT>
+      </TEST>
+      <TEST INDEX="88" NAME="ブロック済みの実行可能ファイル" DESCRIPTION="プロセス起動 API とブロックされた実行可能ファイルに対する参照があるかどうかを検出します" EXECUTIONTIME="00h:00m:02s.72ms" OPTIONAL="TRUE">
+        <MESSAGES>
+          <MESSAGE TEXT="ファイル GameAudioManager.exe 内に &quot;プロセス起動&quot; に関連した API kernel32.dll!CreateProcessW への参照があります" />
+          <MESSAGE TEXT="ファイル GameAudioManager.exe 内に &quot;プロセス起動&quot; に関連した API shell32.dll!ShellExecuteW への参照があります" />
+          <MESSAGE TEXT="ファイル GameAudioManager.exe 内に &quot;csI&quot; へのブロックされた実行可能な参照が含まれています。" />
+          <MESSAGE TEXT="ファイル GameAudioManager.exe 内に &quot;cDB&quot; へのブロックされた実行可能な参照が含まれています。" />
+          <MESSAGE TEXT="ファイル GameAudioManager.exe 内に &quot;bash&quot; へのブロックされた実行可能な参照が含まれています。" />
+          <MESSAGE TEXT="ファイル GameAudioManager.exe 内に &quot;Reg&quot; へのブロックされた実行可能な参照が含まれています。" />
+          <MESSAGE TEXT="ファイル GameAudioManager.exe 内に &quot;DNx&quot; へのブロックされた実行可能な参照が含まれています。" />
+          <MESSAGE TEXT="ファイル GameAudioManager.exe 内に &quot;cMD&quot; へのブロックされた実行可能な参照が含まれています。" />
+        </MESSAGES>
+        <RESULT><![CDATA[FAIL]]></RESULT>
+      </TEST>
+      <TEST INDEX="63" NAME="プラットフォームに適したファイル" DESCRIPTION="アプリでは、ターゲット プロセッサのアーキテクチャに一致しないファイルをインストールしないようにする必要があります。" EXECUTIONTIME="00h:00m:00s.76ms" OPTIONAL="TRUE">
+        <MESSAGES />
+        <RESULT><![CDATA[PASS]]></RESULT>
+      </TEST>
+    </REQUIREMENT>
+    <REQUIREMENT NUMBER="26" TITLE="高 DPI サポート" RATIONALE="さまざまな高 DPI のディスプレイ設定で一貫して適切な UI の表示を実現するためには、アプリケーションを DPI 対応として設定する必要があります。">
+      <TEST INDEX="92" NAME="DPIAwarenessValidation" DESCRIPTION="さまざまな高 DPI のディスプレイ設定で一貫して適切な UI の表示を実現するためには、アプリケーションを DPI 対応として設定する必要があります。" EXECUTIONTIME="00h:00m:00s.77ms" OPTIONAL="FALSE">
+        <MESSAGES />
+        <RESULT><![CDATA[PASS]]></RESULT>
+      </TEST>
+    </REQUIREMENT>
+  </REQUIREMENTS>
+  <APPLICATIONS>
+    <Installed_Programs>
+      <Program Name="tonbiattack.GameAudioManager" Type="Application" Source="AppxPackage" Publisher="CN=2F14A66E-02DF-43E2-93E0-5C5900B38D2E" Version="2.0.0.0" Language="1041" InstallDate="" RootDirPath="C:\windows\temp\appcert_DC04\tonbiattack.GameAudioManager_2.0.0.0_x64__e28ksxe3fc9w4" Id="0000d989e8d3240d7a7d2107b66861f5678700001104" HiddenArp="false">
+        <Indicators>
+          <WindowsStoreAppManifestIndicators>
+            <PackageManifest PackageFullName="tonbiattack.GameAudioManager_2.0.0.0_x64__e28ksxe3fc9w4">
+              <Package>
+                <Identity Name="tonbiattack.GameAudioManager" Publisher="CN=2F14A66E-02DF-43E2-93E0-5C5900B38D2E" Version="2.0.0.0" ProcessorArchitecture="x64"></Identity>
+                <Properties>
+                  <DisplayName>Game Audio Manager</DisplayName>
+                  <PublisherDisplayName>tonbiattack</PublisherDisplayName>
+                  <Logo>Assets\StoreLogo.png</Logo>
+                  <Description>アプリ・ゲームごとの音声出力先とミュートを切り替える常駐アプリ</Description>
+                </Properties>
+                <Dependencies>
+                  <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0"></TargetDeviceFamily>
+                </Dependencies>
+                <Resources>
+                  <Resource Language="ja-jp"></Resource>
+                  <Resource Language="en-us"></Resource>
+                </Resources>
+                <Applications>
+                  <Application Id="GameAudioManager" Executable="GameAudioManager.exe" EntryPoint="Windows.FullTrustApplication">
+                    <VisualElements DisplayName="Game Audio Manager" Description="アプリ・ゲームごとの音声出力先とミュートを切り替えます" BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" ForegroundText="light"></VisualElements>
+                    <Extensions>
+                      <Extension Category="windows.startupTask" Executable="GameAudioManager.exe" EntryPoint="Windows.FullTrustApplication">
+                        <StartupTask TaskId="GameAudioManagerStartup" Enabled="false" DisplayName="Game Audio Manager"></StartupTask>
+                      </Extension>
+                    </Extensions>
+                  </Application>
+                </Applications>
+                <Capabilities>
+                  <Capability Name="runFullTrust"></Capability>
+                </Capabilities>
+              </Package>
+            </PackageManifest>
+          </WindowsStoreAppManifestIndicators>
+        </Indicators>
+        <StaticProperties>
+          <Files Id="">
+            <File Id="0000931150fe3aefcdfb1c99f26a637f217a50bcea2d" Name="GameAudioManager.exe" ProductName="gameaudiomanager" CompanyName="gameaudiomanager" ProductVersion="2.0.0+6eb5e9f0c7ff793d282df3f9a103e66a9eecd504" VerLanguage="0" SwitchBackContext="0" FileVersion="2.0.0.0" OriginalFileName="gameaudiomanager.dll" InternalName="gameaudiomanager.dll" Size="78708792" SizeOfImage="10104832" PeHeaderHash="0101de7580a6a2971b837f6864246c159d2b9a55dd8a" PeChecksum="0" CrcChecksum="1814048350" BinProductVersion="2.0.0+6eb5e9f0c7ff793d282df3f9a103e66a9eecd504" BinFileVersion="2.0.0.0" FileDescription="gameaudiomanager" LegalCopyright=" " LinkDate="10/29/2026 19:46:13" BinaryType="pe64_amd64" LowerCaseLongPath="c:\windows\temp\appcert_dc04\tonbiattack.gameaudiomanager_2.0.0.0_x64__e28ksxe3fc9w4\gameaudiomanager.exe" SigPublisherName="" PeSubsystem="2" PeCharacteristics="34" Sha256="c0fac70abe64b2b75727140856e5d3367a04c171c27c35a38fc81be76e9406c3" />
+          </Files>
+        </StaticProperties>
+      </Program>
+    </Installed_Programs>
+  </APPLICATIONS>
+  <DEPENDENCY_INFORMATION>
+    <AitStaticAnalysis ProgramId="0000da39a3ee5e6b4b0d3255bfef95601890afd80709" AnalysisVersion="1.80" DictionaryVersion="4.0" Type="Max" Id="C:\windows\temp\appcert_DC04\tonbiattack.GameAudioManager_2.0.0.0_x64__e28ksxe3fc9w4">
+      <AitFile ErrorCode="0" Name="GameAudioManager.exe" Id="0000931150fe3aefcdfb1c99f26a637f217a50bcea2d">
+        <AitCategory Id="Com">
+          <AitFeature Name="{00000000-0000-0000-c000-000000000046}" />
+          <AitFeature Name="{00000001-0000-0000-c000-000000000046}" />
+          <AitFeature Name="{00000003-0000-0000-c000-000000000046}" />
+          <AitFeature Name="{0000000c-0000-0000-c000-000000000046}" />
+          <AitFeature Name="{00000034-0000-0000-c000-000000000046}" />
+          <AitFeature Name="{00000038-0000-0000-c000-000000000046}" />
+          <AitFeature Name="{000001ce-0000-0000-c000-000000000046}" />
+          <AitFeature Name="{000001da-0000-0000-c000-000000000046}" />
+          <AitFeature Name="{0000033a-0000-0000-c000-000000000046}" />
+          <AitFeature Name="{00020400-0000-0000-c000-000000000046}" />
+          <AitFeature Name="{00020430-0000-0000-c000-000000000046}" />
+          <AitFeature Name="{04b3486c-4687-4229-8d14-505ab584dd88}" />
+          <AitFeature Name="{0a29ff9e-7f9c-4437-8b11-f424491e3931}" />
+          <AitFeature Name="{0c733a30-2a1c-11ce-ade5-00aa0044773d}" />
+          <AitFeature Name="{11111111-1111-1111-1111-111111111111}" />
+          <AitFeature Name="{1cf2b120-547d-101b-8e65-08002b2bd119}" />
+          <AitFeature Name="{271498c2-4085-4766-bc3a-7f8ed188a173}" />
+          <AitFeature Name="{28b5557d-3f3f-48b4-90b2-5f9eea2f6c48}" />
+          <AitFeature Name="{2c6269bd-2d13-4321-ae12-6686365fd6af}" />
+          <AitFeature Name="{2fa17588-43c2-46ab-9b51-c8f01e39c9ac}" />
+          <AitFeature Name="{31201a94-4337-49b7-aef7-0c755054091f}" />
+          <AitFeature Name="{31201a94-4337-49b7-aef7-0c7550540920}" />
+          <AitFeature Name="{31bcfce2-dafb-11d2-9f81-00c04f79a0a3}" />
+          <AitFeature Name="{3e11ccee-d08b-43e5-af01-32717a64da03}" />
+          <AitFeature Name="{4675666c-c275-45b8-9f6c-ab165d5c1e09}" />
+          <AitFeature Name="{471c35b4-7c2f-4ef0-a945-00f8c38056f1}" />
+          <AitFeature Name="{4d078d91-9cb3-4b0d-97ac-28c8a5a82597}" />
+          <AitFeature Name="{4fd2ed52-7731-4b8d-9469-03d2cc3086c5}" />
+          <AitFeature Name="{59d9b5e1-4a6f-4531-84c3-51d12da22fd4}" />
+          <AitFeature Name="{5c552ab6-fc09-4cb3-8e36-22fa03c798b7}" />
+          <AitFeature Name="{5c552ab6-fc09-4cb3-8e36-22fa03c798b8}" />
+          <AitFeature Name="{64bd43f8-bfee-4ec4-b7eb-2935158dae21}" />
+          <AitFeature Name="{6d05fae3-189c-4630-a6dc-1c251e1c01ab}" />
+          <AitFeature Name="{712ab73f-2c22-4807-ad7e-f501d7b72c2d}" />
+          <AitFeature Name="{75da9e4c-bd33-43c8-8f5c-96e8a5241f57}" />
+          <AitFeature Name="{7ca04601-c702-4670-a63c-fa44f7da7bd5}" />
+          <AitFeature Name="{7dac8207-d3ae-4c75-9b67-92801a497d44}" />
+          <AitFeature Name="{809c652e-7396-11d2-9771-00a0c9b4d50c}" />
+          <AitFeature Name="{88e32849-0a0a-4cb0-9022-7cd2e9e139e2}" />
+          <AitFeature Name="{8a8cc829-ccf2-49fe-bbae-0f022228071a}" />
+          <AitFeature Name="{90f1a06c-7712-4762-86b5-7a5eba6bdb02}" />
+          <AitFeature Name="{94ea2b94-e9cc-49e0-c0ff-ee64ca8f5b90}" />
+          <AitFeature Name="{96ec93c7-1000-4e93-8991-98d8766e6666}" />
+          <AitFeature Name="{9c5923e9-de52-33ea-88de-7ebc8633b9cc}" />
+          <AitFeature Name="{a0efb28b-6ee2-4d7b-b983-a75ef7beedb8}" />
+          <AitFeature Name="{a1b8a756-3cb6-4ccb-979f-3df999673a59}" />
+          <AitFeature Name="{a5b0beea-ec62-4618-8012-a24ffc23934c}" />
+          <AitFeature Name="{a669021c-c450-4609-a035-5af59af4df18}" />
+          <AitFeature Name="{a6ef9860-c720-11d0-9337-00a0c90dcaa9}" />
+          <AitFeature Name="{aa544d42-28cb-11d3-bd22-0000f80849bd}" />
+          <AitFeature Name="{aa8fa804-bc05-4642-b2c5-c353ed22fc63}" />
+          <AitFeature Name="{aaf60008-fb2c-420b-8fb1-42d244a54a97}" />
+          <AitFeature Name="{ad76a023-332d-4298-8001-07aa9350dca4}" />
+          <AitFeature Name="{af86e2e0-b12d-4c6a-9c5a-d7aa65101e90}" />
+          <AitFeature Name="{b0266d75-2081-4493-af7f-028ba34db891}" />
+          <AitFeature Name="{b196b283-bab4-101a-b69c-00aa00341d07}" />
+          <AitFeature Name="{b196b284-bab4-101a-b69c-00aa00341d07}" />
+          <AitFeature Name="{b196b285-bab4-101a-b69c-00aa00341d07}" />
+          <AitFeature Name="{b196b286-bab4-101a-b69c-00aa00341d07}" />
+          <AitFeature Name="{b196b287-bab4-101a-b69c-00aa00341d07}" />
+          <AitFeature Name="{b196b28f-bab4-101a-b69c-00aa00341d07}" />
+          <AitFeature Name="{b555ed4f-452a-4e54-8b39-b5360bad32a0}" />
+          <AitFeature Name="{badb5f70-58da-43a9-a1c6-d74819f19b15}" />
+          <AitFeature Name="{bed7f4ea-1a96-11d2-8f08-00a0c9a6186d}" />
+          <AitFeature Name="{cc0935cd-a518-487d-b0bb-a93214e65478}" />
+          <AitFeature Name="{d7174f82-36b8-4aa8-800a-e963ab2dfab9}" />
+          <AitFeature Name="{d8f579ab-402d-4b8e-82d9-5d63b1065c68}" />
+          <AitFeature Name="{e13c0d23-ccbc-4e12-931b-d9cc2eee27e4}" />
+          <AitFeature Name="{e59d8d22-ada7-49a2-89b5-a415afcfc95f}" />
+          <AitFeature Name="{e5cb7a31-7512-11d2-89ce-0080c792e5d8}" />
+          <AitFeature Name="{ecc8691b-c1db-4dc0-855e-65f6c551af49}" />
+          <AitFeature Name="{ecd73800-22ca-4b0d-ab55-e9ba7e6318a5}" />
+          <AitFeature Name="{ee62470b-e94b-424e-9b7c-2f00c9249f93}" />
+          <AitFeature Name="{fce5efa0-8bba-4f8e-a036-8f2022b08466}" />
+          <AitFeature Name="{fe06dc28-49fb-4636-a4a3-e80db4ae116c}" />
+          <AitFeature Name="{ff71301a-b994-429d-a10b-b345a65280ef}" />
+        </AitCategory>
+        <AitCategory Id="ApiStatic">
+          <AitFeature Name="api-ms-win-crt-locale-l1-1-0.dll!___lc_codepage_func" />
+          <AitFeature Name="api-ms-win-crt-locale-l1-1-0.dll!___lc_locale_name_func" />
+          <AitFeature Name="api-ms-win-crt-locale-l1-1-0.dll!___mb_cur_max_func" />
+          <AitFeature Name="api-ms-win-crt-locale-l1-1-0.dll!__pctype_func" />
+          <AitFeature Name="api-ms-win-crt-locale-l1-1-0.dll!_configthreadlocale" />
+          <AitFeature Name="api-ms-win-crt-locale-l1-1-0.dll!_create_locale" />
+          <AitFeature Name="api-ms-win-crt-locale-l1-1-0.dll!_free_locale" />
+          <AitFeature Name="api-ms-win-crt-locale-l1-1-0.dll!_lock_locales" />
+          <AitFeature Name="api-ms-win-crt-locale-l1-1-0.dll!_unlock_locales" />
+          <AitFeature Name="api-ms-win-crt-locale-l1-1-0.dll!setlocale" />
+          <AitFeature Name="api-ms-win-crt-time-l1-1-0.dll!_gmtime64_s" />
+          <AitFeature Name="api-ms-win-crt-time-l1-1-0.dll!_time64" />
+          <AitFeature Name="api-ms-win-crt-time-l1-1-0.dll!wcsftime" />
+          <AitFeature Name="api-ms-win-crt-runtime-l1-1-0.dll!__p___argc" />
+          <AitFeature Name="api-ms-win-crt-runtime-l1-1-0.dll!__p___wargv" />
+          <AitFeature Name="api-ms-win-crt-runtime-l1-1-0.dll!_beginthreadex" />
+          <AitFeature Name="api-ms-win-crt-runtime-l1-1-0.dll!_c_exit" />
+          <AitFeature Name="api-ms-win-crt-runtime-l1-1-0.dll!_cexit" />
+          <AitFeature Name="api-ms-win-crt-runtime-l1-1-0.dll!_configure_wide_argv" />
+          <AitFeature Name="api-ms-win-crt-runtime-l1-1-0.dll!_controlfp_s" />
+          <AitFeature Name="api-ms-win-crt-runtime-l1-1-0.dll!_crt_atexit" />
+          <AitFeature Name="api-ms-win-crt-runtime-l1-1-0.dll!_errno" />
+          <AitFeature Name="api-ms-win-crt-runtime-l1-1-0.dll!_exit" />
+          <AitFeature Name="api-ms-win-crt-runtime-l1-1-0.dll!_get_initial_wide_environment" />
+          <AitFeature Name="api-ms-win-crt-runtime-l1-1-0.dll!_initialize_onexit_table" />
+          <AitFeature Name="api-ms-win-crt-runtime-l1-1-0.dll!_initialize_wide_environment" />
+          <AitFeature Name="api-ms-win-crt-runtime-l1-1-0.dll!_initterm" />
+          <AitFeature Name="api-ms-win-crt-runtime-l1-1-0.dll!_initterm_e" />
+          <AitFeature Name="api-ms-win-crt-runtime-l1-1-0.dll!_invalid_parameter_noinfo" />
+          <AitFeature Name="api-ms-win-crt-runtime-l1-1-0.dll!_invoke_watson" />
+          <AitFeature Name="api-ms-win-crt-runtime-l1-1-0.dll!_register_onexit_function" />
+          <AitFeature Name="api-ms-win-crt-runtime-l1-1-0.dll!_register_thread_local_exe_atexit_callback" />
+          <AitFeature Name="api-ms-win-crt-runtime-l1-1-0.dll!_seh_filter_exe" />
+          <AitFeature Name="api-ms-win-crt-runtime-l1-1-0.dll!_set_app_type" />
+          <AitFeature Name="api-ms-win-crt-runtime-l1-1-0.dll!_wcserror_s" />
+          <AitFeature Name="api-ms-win-crt-runtime-l1-1-0.dll!abort" />
+          <AitFeature Name="api-ms-win-crt-runtime-l1-1-0.dll!exit" />
+          <AitFeature Name="api-ms-win-crt-runtime-l1-1-0.dll!terminate" />
+          <AitFeature Name="api-ms-win-crt-string-l1-1-0.dll!_strdup" />
+          <AitFeature Name="api-ms-win-crt-string-l1-1-0.dll!_stricmp" />
+          <AitFeature Name="api-ms-win-crt-string-l1-1-0.dll!_strnicmp" />
+          <AitFeature Name="api-ms-win-crt-string-l1-1-0.dll!_wcsdup" />
+          <AitFeature Name="api-ms-win-crt-string-l1-1-0.dll!_wcsicmp" />
+          <AitFeature Name="api-ms-win-crt-string-l1-1-0.dll!_wcsnicmp" />
+          <AitFeature Name="api-ms-win-crt-string-l1-1-0.dll!isalpha" />
+          <AitFeature Name="api-ms-win-crt-string-l1-1-0.dll!isdigit" />
+          <AitFeature Name="api-ms-win-crt-string-l1-1-0.dll!isspace" />
+          <AitFeature Name="api-ms-win-crt-string-l1-1-0.dll!iswascii" />
+          <AitFeature Name="api-ms-win-crt-string-l1-1-0.dll!iswspace" />
+          <AitFeature Name="api-ms-win-crt-string-l1-1-0.dll!iswupper" />
+          <AitFeature Name="api-ms-win-crt-string-l1-1-0.dll!strcat_s" />
+          <AitFeature Name="api-ms-win-crt-string-l1-1-0.dll!strcmp" />
+          <AitFeature Name="api-ms-win-crt-string-l1-1-0.dll!strcpy_s" />
+          <AitFeature Name="api-ms-win-crt-string-l1-1-0.dll!strlen" />
+          <AitFeature Name="api-ms-win-crt-string-l1-1-0.dll!strncat_s" />
+          <AitFeature Name="api-ms-win-crt-string-l1-1-0.dll!strncmp" />
+          <AitFeature Name="api-ms-win-crt-string-l1-1-0.dll!strncpy" />
+          <AitFeature Name="api-ms-win-crt-string-l1-1-0.dll!strncpy_s" />
+          <AitFeature Name="api-ms-win-crt-string-l1-1-0.dll!strnlen" />
+          <AitFeature Name="api-ms-win-crt-string-l1-1-0.dll!strtok_s" />
+          <AitFeature Name="api-ms-win-crt-string-l1-1-0.dll!tolower" />
+          <AitFeature Name="api-ms-win-crt-string-l1-1-0.dll!towlower" />
+          <AitFeature Name="api-ms-win-crt-string-l1-1-0.dll!towupper" />
+          <AitFeature Name="api-ms-win-crt-string-l1-1-0.dll!wcscat_s" />
+          <AitFeature Name="api-ms-win-crt-string-l1-1-0.dll!wcscpy_s" />
+          <AitFeature Name="api-ms-win-crt-string-l1-1-0.dll!wcsncat_s" />
+          <AitFeature Name="api-ms-win-crt-string-l1-1-0.dll!wcsncmp" />
+          <AitFeature Name="api-ms-win-crt-string-l1-1-0.dll!wcsncpy_s" />
+          <AitFeature Name="api-ms-win-crt-string-l1-1-0.dll!wcsnlen" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!__setusermatherr" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!_fdopen" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!acos" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!acosf" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!acosh" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!acoshf" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!asin" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!asinf" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!asinh" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!asinhf" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!atan" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!atan2" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!atan2f" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!atanf" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!atanh" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!atanhf" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!cbrt" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!cbrtf" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!ceil" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!ceilf" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!copysign" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!copysignf" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!cos" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!cosf" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!cosh" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!coshf" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!exp" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!expf" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!floor" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!floorf" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!fma" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!fmaf" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!fmod" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!fmodf" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!ilogbf" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!log" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!log10" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!log10f" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!log2" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!log2f" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!logf" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!modf" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!modff" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!pow" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!powf" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!round" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!roundf" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!sin" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!sinf" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!sinh" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!sinhf" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!sqrt" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!sqrtf" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!tan" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!tanf" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!tanh" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!tanhf" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!trunc" />
+          <AitFeature Name="api-ms-win-crt-math-l1-1-0.dll!truncf" />
+          <AitFeature Name="api-ms-win-crt-filesystem-l1-1-0.dll!_wremove" />
+          <AitFeature Name="api-ms-win-crt-filesystem-l1-1-0.dll!_wrename" />
+          <AitFeature Name="api-ms-win-crt-stdio-l1-1-0.dll!__acrt_iob_func" />
+          <AitFeature Name="api-ms-win-crt-stdio-l1-1-0.dll!__p__commode" />
+          <AitFeature Name="api-ms-win-crt-stdio-l1-1-0.dll!__stdio_common_vfprintf" />
+          <AitFeature Name="api-ms-win-crt-stdio-l1-1-0.dll!__stdio_common_vfwprintf" />
+          <AitFeature Name="api-ms-win-crt-stdio-l1-1-0.dll!__stdio_common_vsnprintf_s" />
+          <AitFeature Name="api-ms-win-crt-stdio-l1-1-0.dll!__stdio_common_vsnwprintf_s" />
+          <AitFeature Name="api-ms-win-crt-stdio-l1-1-0.dll!__stdio_common_vsprintf" />
+          <AitFeature Name="api-ms-win-crt-stdio-l1-1-0.dll!__stdio_common_vsprintf_s" />
+          <AitFeature Name="api-ms-win-crt-stdio-l1-1-0.dll!__stdio_common_vsscanf" />
+          <AitFeature Name="api-ms-win-crt-stdio-l1-1-0.dll!__stdio_common_vswprintf" />
+          <AitFeature Name="api-ms-win-crt-stdio-l1-1-0.dll!_dup" />
+          <AitFeature Name="api-ms-win-crt-stdio-l1-1-0.dll!_fileno" />
+          <AitFeature Name="api-ms-win-crt-stdio-l1-1-0.dll!_flushall" />
+          <AitFeature Name="api-ms-win-crt-stdio-l1-1-0.dll!_set_fmode" />
+          <AitFeature Name="api-ms-win-crt-stdio-l1-1-0.dll!_setmode" />
+          <AitFeature Name="api-ms-win-crt-stdio-l1-1-0.dll!_wfopen" />
+          <AitFeature Name="api-ms-win-crt-stdio-l1-1-0.dll!_wfsopen" />
+          <AitFeature Name="api-ms-win-crt-stdio-l1-1-0.dll!_write" />
+          <AitFeature Name="api-ms-win-crt-stdio-l1-1-0.dll!fclose" />
+          <AitFeature Name="api-ms-win-crt-stdio-l1-1-0.dll!fflush" />
+          <AitFeature Name="api-ms-win-crt-stdio-l1-1-0.dll!fgets" />
+          <AitFeature Name="api-ms-win-crt-stdio-l1-1-0.dll!fopen" />
+          <AitFeature Name="api-ms-win-crt-stdio-l1-1-0.dll!fputs" />
+          <AitFeature Name="api-ms-win-crt-stdio-l1-1-0.dll!fputwc" />
+          <AitFeature Name="api-ms-win-crt-stdio-l1-1-0.dll!fseek" />
+          <AitFeature Name="api-ms-win-crt-stdio-l1-1-0.dll!ftell" />
+          <AitFeature Name="api-ms-win-crt-stdio-l1-1-0.dll!fwrite" />
+          <AitFeature Name="api-ms-win-crt-stdio-l1-1-0.dll!setvbuf" />
+          <AitFeature Name="api-ms-win-crt-heap-l1-1-0.dll!_aligned_free" />
+          <AitFeature Name="api-ms-win-crt-heap-l1-1-0.dll!_aligned_malloc" />
+          <AitFeature Name="api-ms-win-crt-heap-l1-1-0.dll!_callnewh" />
+          <AitFeature Name="api-ms-win-crt-heap-l1-1-0.dll!_set_new_mode" />
+          <AitFeature Name="api-ms-win-crt-heap-l1-1-0.dll!calloc" />
+          <AitFeature Name="api-ms-win-crt-heap-l1-1-0.dll!free" />
+          <AitFeature Name="api-ms-win-crt-heap-l1-1-0.dll!malloc" />
+          <AitFeature Name="api-ms-win-crt-heap-l1-1-0.dll!realloc" />
+          <AitFeature Name="api-ms-win-crt-environment-l1-1-0.dll!getenv" />
+          <AitFeature Name="api-ms-win-crt-convert-l1-1-0.dll!_atoi64" />
+          <AitFeature Name="api-ms-win-crt-convert-l1-1-0.dll!_ltow_s" />
+          <AitFeature Name="api-ms-win-crt-convert-l1-1-0.dll!_wcstoui64" />
+          <AitFeature Name="api-ms-win-crt-convert-l1-1-0.dll!_wtoi" />
+          <AitFeature Name="api-ms-win-crt-convert-l1-1-0.dll!atoi" />
+          <AitFeature Name="api-ms-win-crt-convert-l1-1-0.dll!atol" />
+          <AitFeature Name="api-ms-win-crt-convert-l1-1-0.dll!strtol" />
+          <AitFeature Name="api-ms-win-crt-convert-l1-1-0.dll!strtoul" />
+          <AitFeature Name="api-ms-win-crt-convert-l1-1-0.dll!strtoull" />
+          <AitFeature Name="api-ms-win-crt-convert-l1-1-0.dll!wcstoul" />
+          <AitFeature Name="api-ms-win-crt-utility-l1-1-0.dll!qsort" />
+          <AitFeature Name="ole32.dll!CLSIDFromProgID" />
+          <AitFeature Name="ole32.dll!CoCreateFreeThreadedMarshaler" />
+          <AitFeature Name="ole32.dll!CoCreateGuid" />
+          <AitFeature Name="ole32.dll!CoGetClassObject" />
+          <AitFeature Name="ole32.dll!CoGetContextToken" />
+          <AitFeature Name="ole32.dll!CoGetMarshalSizeMax" />
+          <AitFeature Name="ole32.dll!CoGetObjectContext" />
+          <AitFeature Name="ole32.dll!CoInitializeEx" />
+          <AitFeature Name="ole32.dll!CoMarshalInterface" />
+          <AitFeature Name="ole32.dll!CoRegisterInitializeSpy" />
+          <AitFeature Name="ole32.dll!CoReleaseMarshalData" />
+          <AitFeature Name="ole32.dll!CoRevokeInitializeSpy" />
+          <AitFeature Name="ole32.dll!CoTaskMemAlloc" />
+          <AitFeature Name="ole32.dll!CoTaskMemFree" />
+          <AitFeature Name="ole32.dll!CoUninitialize" />
+          <AitFeature Name="ole32.dll!CoUnmarshalInterface" />
+          <AitFeature Name="ole32.dll!CoWaitForMultipleHandles" />
+          <AitFeature Name="advapi32.dll!AdjustTokenPrivileges" />
+          <AitFeature Name="advapi32.dll!DeregisterEventSource" />
+          <AitFeature Name="advapi32.dll!EventRegister" />
+          <AitFeature Name="advapi32.dll!EventWrite" />
+          <AitFeature Name="advapi32.dll!EventWriteTransfer" />
+          <AitFeature Name="advapi32.dll!GetSidSubAuthority" />
+          <AitFeature Name="advapi32.dll!GetSidSubAuthorityCount" />
+          <AitFeature Name="advapi32.dll!GetTokenInformation" />
+          <AitFeature Name="advapi32.dll!LookupPrivilegeValueW" />
+          <AitFeature Name="advapi32.dll!OpenProcessToken" />
+          <AitFeature Name="advapi32.dll!OpenThreadToken" />
+          <AitFeature Name="advapi32.dll!RegCloseKey" />
+          <AitFeature Name="advapi32.dll!RegGetValueW" />
+          <AitFeature Name="advapi32.dll!RegOpenKeyExW" />
+          <AitFeature Name="advapi32.dll!RegQueryValueExW" />
+          <AitFeature Name="advapi32.dll!RegisterEventSourceW" />
+          <AitFeature Name="advapi32.dll!ReportEventW" />
+          <AitFeature Name="advapi32.dll!RevertToSelf" />
+          <AitFeature Name="advapi32.dll!SetKernelObjectSecurity" />
+          <AitFeature Name="advapi32.dll!SetThreadToken" />
+          <AitFeature Name="kernel32.dll!AcquireSRWLockExclusive" />
+          <AitFeature Name="kernel32.dll!AcquireSRWLockShared" />
+          <AitFeature Name="kernel32.dll!ActivateActCtx" />
+          <AitFeature Name="kernel32.dll!AddVectoredExceptionHandler" />
+          <AitFeature Name="kernel32.dll!CancelIoEx" />
+          <AitFeature Name="kernel32.dll!CloseHandle" />
+          <AitFeature Name="kernel32.dll!CloseThreadpoolTimer" />
+          <AitFeature Name="kernel32.dll!ConnectNamedPipe" />
+          <AitFeature Name="kernel32.dll!CopyContext" />
+          <AitFeature Name="kernel32.dll!CreateActCtxW" />
+          <AitFeature Name="kernel32.dll!CreateDirectoryW" />
+          <AitFeature Name="kernel32.dll!CreateEventW" />
+          <AitFeature Name="kernel32.dll!CreateFileA" />
+          <AitFeature Name="kernel32.dll!CreateFileMappingA" />
+          <AitFeature Name="kernel32.dll!CreateFileMappingW" />
+          <AitFeature Name="kernel32.dll!CreateFileW" />
+          <AitFeature Name="kernel32.dll!CreateMemoryResourceNotification" />
+          <AitFeature Name="kernel32.dll!CreateNamedPipeA" />
+          <AitFeature Name="kernel32.dll!CreateProcessW" />
+          <AitFeature Name="kernel32.dll!CreateSemaphoreExW" />
+          <AitFeature Name="kernel32.dll!CreateThread" />
+          <AitFeature Name="kernel32.dll!CreateThreadpoolTimer" />
+          <AitFeature Name="kernel32.dll!DebugBreak" />
+          <AitFeature Name="kernel32.dll!DecodePointer" />
+          <AitFeature Name="kernel32.dll!DeleteCriticalSection" />
+          <AitFeature Name="kernel32.dll!DisconnectNamedPipe" />
+          <AitFeature Name="kernel32.dll!DuplicateHandle" />
+          <AitFeature Name="kernel32.dll!EncodePointer" />
+          <AitFeature Name="kernel32.dll!EnterCriticalSection" />
+          <AitFeature Name="kernel32.dll!ExitProcess" />
+          <AitFeature Name="kernel32.dll!ExitThread" />
+          <AitFeature Name="kernel32.dll!FindClose" />
+          <AitFeature Name="kernel32.dll!FindFirstFileExW" />
+          <AitFeature Name="kernel32.dll!FindNextFileW" />
+          <AitFeature Name="kernel32.dll!FindResourceW" />
+          <AitFeature Name="kernel32.dll!FlsAlloc" />
+          <AitFeature Name="kernel32.dll!FlsGetValue" />
+          <AitFeature Name="kernel32.dll!FlsSetValue" />
+          <AitFeature Name="kernel32.dll!FlushFileBuffers" />
+          <AitFeature Name="kernel32.dll!FlushInstructionCache" />
+          <AitFeature Name="kernel32.dll!FlushProcessWriteBuffers" />
+          <AitFeature Name="kernel32.dll!FormatMessageW" />
+          <AitFeature Name="kernel32.dll!FreeEnvironmentStringsW" />
+          <AitFeature Name="kernel32.dll!FreeLibrary" />
+          <AitFeature Name="kernel32.dll!GetActiveProcessorGroupCount" />
+          <AitFeature Name="kernel32.dll!GetCPInfo" />
+          <AitFeature Name="kernel32.dll!GetCommandLineW" />
+          <AitFeature Name="kernel32.dll!GetConsoleMode" />
+          <AitFeature Name="kernel32.dll!GetConsoleOutputCP" />
+          <AitFeature Name="kernel32.dll!GetCurrentDirectoryW" />
+          <AitFeature Name="kernel32.dll!GetCurrentProcess" />
+          <AitFeature Name="kernel32.dll!GetCurrentProcessId" />
+          <AitFeature Name="kernel32.dll!GetCurrentProcessorNumberEx" />
+          <AitFeature Name="kernel32.dll!GetCurrentThread" />
+          <AitFeature Name="kernel32.dll!GetCurrentThreadId" />
+          <AitFeature Name="kernel32.dll!GetEnabledXStateFeatures" />
+          <AitFeature Name="kernel32.dll!GetEnvironmentStringsW" />
+          <AitFeature Name="kernel32.dll!GetEnvironmentVariableW" />
+          <AitFeature Name="kernel32.dll!GetExitCodeProcess" />
+          <AitFeature Name="kernel32.dll!GetExitCodeThread" />
+          <AitFeature Name="kernel32.dll!GetFileAttributesExW" />
+          <AitFeature Name="kernel32.dll!GetFileAttributesW" />
+          <AitFeature Name="kernel32.dll!GetFileSize" />
+          <AitFeature Name="kernel32.dll!GetFileSizeEx" />
+          <AitFeature Name="kernel32.dll!GetFullPathNameW" />
+          <AitFeature Name="kernel32.dll!GetLargePageMinimum" />
+          <AitFeature Name="kernel32.dll!GetLastError" />
+          <AitFeature Name="kernel32.dll!GetLocaleInfoEx" />
+          <AitFeature Name="kernel32.dll!GetLogicalProcessorInformation" />
+          <AitFeature Name="kernel32.dll!GetLogicalProcessorInformationEx" />
+          <AitFeature Name="kernel32.dll!GetMaximumProcessorGroupCount" />
+          <AitFeature Name="kernel32.dll!GetModuleFileNameW" />
+          <AitFeature Name="kernel32.dll!GetModuleHandleExW" />
+          <AitFeature Name="kernel32.dll!GetModuleHandleW" />
+          <AitFeature Name="kernel32.dll!GetNumaHighestNodeNumber" />
+          <AitFeature Name="kernel32.dll!GetNumaProcessorNodeEx" />
+          <AitFeature Name="kernel32.dll!GetOverlappedResult" />
+          <AitFeature Name="kernel32.dll!GetProcAddress" />
+          <AitFeature Name="kernel32.dll!GetProcessAffinityMask" />
+          <AitFeature Name="kernel32.dll!GetProcessGroupAffinity" />
+          <AitFeature Name="kernel32.dll!GetProcessHeap" />
+          <AitFeature Name="kernel32.dll!GetStdHandle" />
+          <AitFeature Name="kernel32.dll!GetStringTypeW" />
+          <AitFeature Name="kernel32.dll!GetSystemDefaultLCID" />
+          <AitFeature Name="kernel32.dll!GetSystemInfo" />
+          <AitFeature Name="kernel32.dll!GetSystemTime" />
+          <AitFeature Name="kernel32.dll!GetSystemTimeAsFileTime" />
+          <AitFeature Name="kernel32.dll!GetTempPathW" />
+          <AitFeature Name="kernel32.dll!GetThreadContext" />
+          <AitFeature Name="kernel32.dll!GetThreadGroupAffinity" />
+          <AitFeature Name="kernel32.dll!GetThreadIdealProcessorEx" />
+          <AitFeature Name="kernel32.dll!GetThreadPriority" />
+          <AitFeature Name="kernel32.dll!GetTickCount64" />
+          <AitFeature Name="kernel32.dll!GetUserDefaultLCID" />
+          <AitFeature Name="kernel32.dll!GetUserDefaultLocaleName" />
+          <AitFeature Name="kernel32.dll!GetWindowsDirectoryW" />
+          <AitFeature Name="kernel32.dll!GlobalMemoryStatusEx" />
+          <AitFeature Name="kernel32.dll!HeapAlloc" />
+          <AitFeature Name="kernel32.dll!HeapCreate" />
+          <AitFeature Name="kernel32.dll!HeapDestroy" />
+          <AitFeature Name="kernel32.dll!HeapFree" />
+          <AitFeature Name="kernel32.dll!HeapReAlloc" />
+          <AitFeature Name="kernel32.dll!InitializeConditionVariable" />
+          <AitFeature Name="kernel32.dll!InitializeContext" />
+          <AitFeature Name="kernel32.dll!InitializeCriticalSection" />
+          <AitFeature Name="kernel32.dll!InitializeCriticalSectionAndSpinCount" />
+          <AitFeature Name="kernel32.dll!InitializeCriticalSectionEx" />
+          <AitFeature Name="kernel32.dll!InitializeSListHead" />
+          <AitFeature Name="kernel32.dll!InitializeSRWLock" />
+          <AitFeature Name="kernel32.dll!IsDebuggerPresent" />
+          <AitFeature Name="kernel32.dll!IsProcessInJob" />
+          <AitFeature Name="kernel32.dll!IsProcessorFeaturePresent" />
+          <AitFeature Name="kernel32.dll!K32GetProcessMemoryInfo" />
+          <AitFeature Name="kernel32.dll!LCMapStringEx" />
+          <AitFeature Name="kernel32.dll!LeaveCriticalSection" />
+          <AitFeature Name="kernel32.dll!LoadLibraryA" />
+          <AitFeature Name="kernel32.dll!LoadLibraryExA" />
+          <AitFeature Name="kernel32.dll!LoadLibraryExW" />
+          <AitFeature Name="kernel32.dll!LocalFree" />
+          <AitFeature Name="kernel32.dll!LocateXStateFeature" />
+          <AitFeature Name="kernel32.dll!MapViewOfFile" />
+          <AitFeature Name="kernel32.dll!MapViewOfFileEx" />
+          <AitFeature Name="kernel32.dll!MultiByteToWideChar" />
+          <AitFeature Name="kernel32.dll!OpenEventW" />
+          <AitFeature Name="kernel32.dll!OutputDebugStringA" />
+          <AitFeature Name="kernel32.dll!OutputDebugStringW" />
+          <AitFeature Name="kernel32.dll!QueryInformationJobObject" />
+          <AitFeature Name="kernel32.dll!QueryPerformanceCounter" />
+          <AitFeature Name="kernel32.dll!QueryPerformanceFrequency" />
+          <AitFeature Name="kernel32.dll!QueryThreadCycleTime" />
+          <AitFeature Name="kernel32.dll!QueueUserAPC" />
+          <AitFeature Name="kernel32.dll!RaiseException" />
+          <AitFeature Name="kernel32.dll!RaiseFailFastException" />
+          <AitFeature Name="kernel32.dll!ReadFile" />
+          <AitFeature Name="kernel32.dll!ReleaseSRWLockExclusive" />
+          <AitFeature Name="kernel32.dll!ReleaseSRWLockShared" />
+          <AitFeature Name="kernel32.dll!ReleaseSemaphore" />
+          <AitFeature Name="kernel32.dll!RemoveDirectoryW" />
+          <AitFeature Name="kernel32.dll!ResetEvent" />
+          <AitFeature Name="kernel32.dll!ResumeThread" />
+          <AitFeature Name="kernel32.dll!RtlAddFunctionTable" />
+          <AitFeature Name="kernel32.dll!RtlCaptureContext" />
+          <AitFeature Name="kernel32.dll!RtlDeleteFunctionTable" />
+          <AitFeature Name="kernel32.dll!RtlInstallFunctionTableCallback" />
+          <AitFeature Name="kernel32.dll!RtlLookupFunctionEntry" />
+          <AitFeature Name="kernel32.dll!RtlPcToFileHeader" />
+          <AitFeature Name="kernel32.dll!RtlRestoreContext" />
+          <AitFeature Name="kernel32.dll!RtlUnwind" />
+          <AitFeature Name="kernel32.dll!RtlUnwindEx" />
+          <AitFeature Name="kernel32.dll!RtlVirtualUnwind" />
+          <AitFeature Name="kernel32.dll!SetConsoleCtrlHandler" />
+          <AitFeature Name="kernel32.dll!SetEnvironmentVariableW" />
+          <AitFeature Name="kernel32.dll!SetErrorMode" />
+          <AitFeature Name="kernel32.dll!SetEvent" />
+          <AitFeature Name="kernel32.dll!SetFilePointer" />
+          <AitFeature Name="kernel32.dll!SetLastError" />
+          <AitFeature Name="kernel32.dll!SetThreadAffinityMask" />
+          <AitFeature Name="kernel32.dll!SetThreadContext" />
+          <AitFeature Name="kernel32.dll!SetThreadErrorMode" />
+          <AitFeature Name="kernel32.dll!SetThreadGroupAffinity" />
+          <AitFeature Name="kernel32.dll!SetThreadIdealProcessorEx" />
+          <AitFeature Name="kernel32.dll!SetThreadPriority" />
+          <AitFeature Name="kernel32.dll!SetThreadStackGuarantee" />
+          <AitFeature Name="kernel32.dll!SetThreadpoolTimer" />
+          <AitFeature Name="kernel32.dll!SetUnhandledExceptionFilter" />
+          <AitFeature Name="kernel32.dll!SetXStateFeaturesMask" />
+          <AitFeature Name="kernel32.dll!SignalObjectAndWait" />
+          <AitFeature Name="kernel32.dll!Sleep" />
+          <AitFeature Name="kernel32.dll!SleepConditionVariableSRW" />
+          <AitFeature Name="kernel32.dll!SleepEx" />
+          <AitFeature Name="kernel32.dll!SuspendThread" />
+          <AitFeature Name="kernel32.dll!SwitchToThread" />
+          <AitFeature Name="kernel32.dll!TerminateProcess" />
+          <AitFeature Name="kernel32.dll!TlsAlloc" />
+          <AitFeature Name="kernel32.dll!TlsFree" />
+          <AitFeature Name="kernel32.dll!TlsGetValue" />
+          <AitFeature Name="kernel32.dll!TlsSetValue" />
+          <AitFeature Name="kernel32.dll!TryAcquireSRWLockExclusive" />
+          <AitFeature Name="kernel32.dll!UnhandledExceptionFilter" />
+          <AitFeature Name="kernel32.dll!UnmapViewOfFile" />
+          <AitFeature Name="kernel32.dll!VerSetConditionMask" />
+          <AitFeature Name="kernel32.dll!VerifyVersionInfoW" />
+          <AitFeature Name="kernel32.dll!VirtualAlloc" />
+          <AitFeature Name="kernel32.dll!VirtualAllocExNuma" />
+          <AitFeature Name="kernel32.dll!VirtualFree" />
+          <AitFeature Name="kernel32.dll!VirtualProtect" />
+          <AitFeature Name="kernel32.dll!VirtualQuery" />
+          <AitFeature Name="kernel32.dll!VirtualUnlock" />
+          <AitFeature Name="kernel32.dll!WaitForMultipleObjects" />
+          <AitFeature Name="kernel32.dll!WaitForMultipleObjectsEx" />
+          <AitFeature Name="kernel32.dll!WaitForSingleObject" />
+          <AitFeature Name="kernel32.dll!WaitForSingleObjectEx" />
+          <AitFeature Name="kernel32.dll!WakeAllConditionVariable" />
+          <AitFeature Name="kernel32.dll!WerRegisterRuntimeExceptionModule" />
+          <AitFeature Name="kernel32.dll!WideCharToMultiByte" />
+          <AitFeature Name="kernel32.dll!WriteConsoleW" />
+          <AitFeature Name="kernel32.dll!WriteFile" />
+          <AitFeature Name="shell32.dll!ShellExecuteW" />
+          <AitFeature Name="user32.dll!LoadStringW" />
+          <AitFeature Name="user32.dll!MessageBoxW" />
+          <AitFeature Name="oleaut32.dll!12" />
+          <AitFeature Name="oleaut32.dll!149" />
+          <AitFeature Name="oleaut32.dll!150" />
+          <AitFeature Name="oleaut32.dll!16" />
+          <AitFeature Name="oleaut32.dll!162" />
+          <AitFeature Name="oleaut32.dll!164" />
+          <AitFeature Name="oleaut32.dll!17" />
+          <AitFeature Name="oleaut32.dll!18" />
+          <AitFeature Name="oleaut32.dll!183" />
+          <AitFeature Name="oleaut32.dll!2" />
+          <AitFeature Name="oleaut32.dll!20" />
+          <AitFeature Name="oleaut32.dll!200" />
+          <AitFeature Name="oleaut32.dll!201" />
+          <AitFeature Name="oleaut32.dll!202" />
+          <AitFeature Name="oleaut32.dll!228" />
+          <AitFeature Name="oleaut32.dll!26" />
+          <AitFeature Name="oleaut32.dll!323" />
+          <AitFeature Name="oleaut32.dll!37" />
+          <AitFeature Name="oleaut32.dll!4" />
+          <AitFeature Name="oleaut32.dll!41" />
+          <AitFeature Name="oleaut32.dll!411" />
+          <AitFeature Name="oleaut32.dll!44" />
+          <AitFeature Name="oleaut32.dll!6" />
+          <AitFeature Name="oleaut32.dll!7" />
+          <AitFeature Name="oleaut32.dll!77" />
+          <AitFeature Name="oleaut32.dll!8" />
+          <AitFeature Name="oleaut32.dll!9" />
+          <AitFeature Name="oleaut32.dll!CreateErrorInfo" />
+          <AitFeature Name="oleaut32.dll!GetErrorInfo" />
+          <AitFeature Name="oleaut32.dll!GetRecordInfoFromTypeInfo" />
+          <AitFeature Name="oleaut32.dll!LoadRegTypeLib" />
+          <AitFeature Name="oleaut32.dll!LoadTypeLibEx" />
+          <AitFeature Name="oleaut32.dll!QueryPathOfRegTypeLib" />
+          <AitFeature Name="oleaut32.dll!SafeArrayAllocData" />
+          <AitFeature Name="oleaut32.dll!SafeArrayAllocDescriptorEx" />
+          <AitFeature Name="oleaut32.dll!SafeArrayCreateVector" />
+          <AitFeature Name="oleaut32.dll!SafeArrayDestroy" />
+          <AitFeature Name="oleaut32.dll!SafeArrayGetDim" />
+          <AitFeature Name="oleaut32.dll!SafeArrayGetElemsize" />
+          <AitFeature Name="oleaut32.dll!SafeArrayGetLBound" />
+          <AitFeature Name="oleaut32.dll!SafeArrayGetVartype" />
+          <AitFeature Name="oleaut32.dll!SafeArrayPutElement" />
+          <AitFeature Name="oleaut32.dll!SafeArraySetRecordInfo" />
+          <AitFeature Name="oleaut32.dll!SetErrorInfo" />
+          <AitFeature Name="oleaut32.dll!SysAllocString" />
+          <AitFeature Name="oleaut32.dll!SysAllocStringByteLen" />
+          <AitFeature Name="oleaut32.dll!SysAllocStringLen" />
+          <AitFeature Name="oleaut32.dll!SysFreeString" />
+          <AitFeature Name="oleaut32.dll!SysStringByteLen" />
+          <AitFeature Name="oleaut32.dll!SysStringLen" />
+          <AitFeature Name="oleaut32.dll!VarCyFromDec" />
+          <AitFeature Name="oleaut32.dll!VariantChangeType" />
+          <AitFeature Name="oleaut32.dll!VariantClear" />
+          <AitFeature Name="oleaut32.dll!VariantInit" />
+        </AitCategory>
+        <AitCategory Id="ApiDynamic">
+          <AitFeature Name="kernel32.dll!FlsFree" />
+          <AitFeature Name="kernel32.dll!GetEnvironmentVariableA" />
+          <AitFeature Name="kernel32.dll!GetProcessIdOfThread" />
+          <AitFeature Name="kernel32.dll!GetSystemTimePreciseAsFileTime" />
+          <AitFeature Name="kernel32.dll!GetTempPath2W" />
+          <AitFeature Name="kernel32.dll!GetThreadId" />
+          <AitFeature Name="kernel32.dll!InitializeContext2" />
+          <AitFeature Name="kernel32.dll!InterlockedFlushSList" />
+          <AitFeature Name="kernel32.dll!IsWow64Process2" />
+          <AitFeature Name="kernel32.dll!QueueUserAPC2" />
+          <AitFeature Name="kernel32.dll!ReadProcessMemory" />
+          <AitFeature Name="kernel32.dll!SetThreadDescription" />
+          <AitFeature Name="kernel32.dll!timeBeginPeriod" />
+          <AitFeature Name="kernel32.dll!timeEndPeriod" />
+          <AitFeature Name="icuuc.dll!u_strlen" />
+          <AitFeature Name="mscoree.dll!GetTokenForVTableEntry" />
+          <AitFeature Name="mscoree.dll!MetaDataGetDispenser" />
+          <AitFeature Name="mscoree.dll!_CorDllMain" />
+          <AitFeature Name="mscoree.dll!_CorExeMain" />
+          <AitFeature Name="kernelbase.dll!FlsFree" />
+          <AitFeature Name="kernelbase.dll!GetEnvironmentVariableA" />
+          <AitFeature Name="kernelbase.dll!GetProcessIdOfThread" />
+          <AitFeature Name="kernelbase.dll!GetSystemTimePreciseAsFileTime" />
+          <AitFeature Name="kernelbase.dll!GetTempPath2W" />
+          <AitFeature Name="kernelbase.dll!GetThreadId" />
+          <AitFeature Name="kernelbase.dll!InitializeContext2" />
+          <AitFeature Name="kernelbase.dll!InterlockedFlushSList" />
+          <AitFeature Name="kernelbase.dll!IsWow64Process2" />
+          <AitFeature Name="kernelbase.dll!MapViewOfFile3" />
+          <AitFeature Name="kernelbase.dll!QueueUserAPC2" />
+          <AitFeature Name="kernelbase.dll!ReadProcessMemory" />
+          <AitFeature Name="kernelbase.dll!SetThreadDescription" />
+          <AitFeature Name="kernelbase.dll!VirtualAlloc2" />
+          <AitFeature Name="amsi.dll!AmsiInitialize" />
+          <AitFeature Name="amsi.dll!AmsiScanBuffer" />
+          <AitFeature Name="ntdll.dll!RtlAddGrowableFunctionTable" />
+          <AitFeature Name="ntdll.dll!RtlDeleteGrowableFunctionTable" />
+          <AitFeature Name="ntdll.dll!RtlDllShutdownInProgress" />
+          <AitFeature Name="ntdll.dll!RtlGetReturnAddressHijackTarget" />
+          <AitFeature Name="ntdll.dll!RtlGetVersion" />
+          <AitFeature Name="ntdll.dll!RtlGrowFunctionTable" />
+          <AitFeature Name="ntdll.dll!wcslen" />
+          <AitFeature Name="winmm.dll!timeBeginPeriod" />
+          <AitFeature Name="winmm.dll!timeEndPeriod" />
+          <AitFeature Name="faultrep.dll!ReportFault" />
+          <AitFeature Name="icu.dll!u_strlen" />
+        </AitCategory>
+        <AitCategory Id="ApiDelayLoad">
+          <AitFeature Name="version.dll!GetFileVersionInfoExW" />
+          <AitFeature Name="version.dll!GetFileVersionInfoSizeExW" />
+          <AitFeature Name="version.dll!VerQueryValueW" />
+        </AitCategory>
+      </AitFile>
+    </AitStaticAnalysis>
+  </DEPENDENCY_INFORMATION>
+</REPORT>
