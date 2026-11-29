@@ -69,7 +69,7 @@ gh run download <run-id> -n store-msix
 | セクション | 入れるもの | 出典 |
 | --- | --- | --- |
 | Product name | 予約済み（`Game Audio Manager`） | — |
-| Properties | カテゴリ「ユーティリティ」、著作権 `© 2026 tonbiattack`、プライバシー URL、サポート URL | [store-listing.md](store-listing.md) |
+| Properties | カテゴリ「ユーティリティ」、著作権 `© 2026 tonbiattack`、プライバシー URL（`https://tonbiattack.github.io/game-audio-manager/PRIVACY.html`）、サポート URL | [store-listing.md](store-listing.md) |
 | Age rating | IARC の質問票（暴力・課金・位置情報などはすべて「なし」） | 画面の質問に回答 |
 | Packages | 手順1の `.msix` | — |
 | Store listing | 説明文・短い説明・キーワード・スクリーンショット4枚・300×300 アイコン | [store-listing.md](store-listing.md) |
@@ -135,7 +135,7 @@ Implementation notes:
 - [ ] パッケージのバージョンが 4 要素で、公開済みより大きい
 - [ ] スクリーンショットが 4 枚（1920×1080）そろっている
 - [ ] 300×300 のアイコンがある（`docs/images/store/store-icon-300.png`）
-- [ ] プライバシー URL が公開されている（`PRIVACY.md`）
+- [x] プライバシー URL が公開されている（https://tonbiattack.github.io/game-audio-manager/PRIVACY.html）
 - [ ] `runFullTrust` の理由と Notes for certification を貼った
 - [x] 署名済み MSIX のインストール・起動・自動起動・アンインストールを確認（2026-11-29 実施。
       詳細は [msix-verification.md](msix-verification.md)）

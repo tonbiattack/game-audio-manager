@@ -148,7 +148,7 @@ dotnet test tests/GameAudioManager.Core.Tests/GameAudioManager.Core.Tests.csproj
 - [docs/msix-verification.md](docs/msix-verification.md) — MSIX 内からの音声ルーティング実測と配布方式の決定
 - [docs/store-listing.md](docs/store-listing.md) — ストア掲載素材（説明文・スクリーンショット・アイコン）
 - [docs/store-submission.md](docs/store-submission.md) — Partner Center への提出手順とチェックリスト
-- [PRIVACY.md](PRIVACY.md) — プライバシーポリシー（Store 提出に必須）
+- [PRIVACY.md](PRIVACY.md) — プライバシーポリシー（公開版: https://tonbiattack.github.io/game-audio-manager/PRIVACY.html）
 
 ## PowerShell 版から移行する
 

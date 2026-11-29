@@ -27,7 +27,7 @@ MSIX の実測結果と配布方式の決定は [docs/msix-verification.md](msix
 | 署名済み MSIX のインストール | ✅ 2026-11-29 実施（`LocalMachine\TrustedPeople` で `0x800B0109` を解消） |
 | Windows App Certification Kit | ✅ 2026-11-29 実施（総合 PASS。任意 1 件のみ FAIL） |
 | ストア掲載素材 | ✅ 確定（説明文・スクリーンショット4枚・300×300 アイコン） |
-| プライバシーポリシー | ✅ `PRIVACY.md`（10.5.1 により Desktop Bridge 製品は必須） |
+| プライバシーポリシー | ✅ GitHub Pages で公開済み（10.5.1 により Desktop Bridge 製品は必須） |
 
 ## 2. インストール検証の手順（所有者が実行）
 
@@ -208,7 +208,7 @@ audio that is already playing does not move automatically.
 | 項目 | 値 |
 | --- | --- |
 | サポート URL | https://github.com/tonbiattack/game-audio-manager/issues |
-| プライバシー ポリシー | `PRIVACY.md`（https://github.com/tonbiattack/game-audio-manager/blob/main/PRIVACY.md） |
+| プライバシー ポリシー | https://tonbiattack.github.io/game-audio-manager/PRIVACY.html （ソース: `PRIVACY.md` / `docs/PRIVACY.md`） |
 | 著作権 | © 2026 tonbiattack |
 | ライセンス | MIT（`LICENSE`） |
 
@@ -222,7 +222,7 @@ audio that is already playing does not move automatically.
 - [x] Publisher 名（Partner Center の正式値）をマニフェストへ反映（PFN の一致を実測）
 - [x] ストア用スクリーンショットの撮り直し（1920×1080 × 4、`scripts/capture-store-screenshots.ps1`）
 - [x] ストア掲載アイコン（300×300）の用意
-- [x] プライバシーポリシーの用意（[PRIVACY.md](../PRIVACY.md)）
+- [x] プライバシーポリシーの公開（https://tonbiattack.github.io/game-audio-manager/PRIVACY.html）
 - [x] CI で MSIX を生成し、PR ごとにパッケージ生成を検証
 - [x] 署名済み MSIX のインストール検証（2026-11-29 実施。`LocalMachine\TrustedPeople` で成功）
 - [x] Windows App Certification Kit の実行と結果記録（2026-11-29、総合 PASS）
