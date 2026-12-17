@@ -4,14 +4,14 @@
 > 参照コミット: [`097e8aa`](https://github.com/tonbiattack/game-audio-manager/tree/097e8aa)
 > 本文中の `path:行` はすべて上記コミットの実ファイルを指します。
 
-## この記事について
+## はじめに
 
 game-audio-manager は、**ゲーム・アプリごとに音声の出力先デバイスを固定し、音量とは独立にミュートできる** Windows 用デスクトップアプリです。もともと PowerShell + WinForms の単一スクリプトとして始まり、現在は C# / .NET 10 / WPF に作り直されています。
 
 この記事は「何ができるか」の紹介ではなく、**なぜその作りになっているのか**の記録です。中心になるのは次の4点です。
 
-1. Windows に公開 API が存在しない「アプリ単位の出力先」を、**COM の vtable を直接叩いて**実現している。しかもそのオフセットは推測ではなく**実測で確定**させた。
-2. OS 側の API は「設定を記録する」だけで「いま鳴っている音を動かす」わけではない。この非対称性を、**記録済み / 反映済みを分ける状態機械**として設計に持ち込んだ。
+1. アプリ単位の出力先を非公開 API の COM vtable 呼び出しで記録する。オフセットは特定環境での副作用を確認して検証した。
+2. 実測環境では設定の記録と再生中の音声への反映が一致しなかった。この違いを結果の型に表し、監視側では再適用の状態を保持した。
 3. COM 相互運用をライブラリに任せず**手書き**している。その理由と、実際に踏んだ罠。
 4. ポータブル EXE と MSIX パッケージで**同じコードパスを通す**ためのパッケージ ID 抽象化と、その過程で見つかった「レジストリ書き込みが黙って仮想化される」問題。
 
@@ -24,7 +24,7 @@ game-audio-manager は、**ゲーム・アプリごとに音声の出力先デ�
 - 常駐してトレイに住み、ウィンドウを閉じても監視は続く
 - 配布は自己完結 EXE と MSIX の2形態
 
-アプリの実行下限は `SupportedOSPlatformVersion=10.0.17763.0`（Windows 10 1809）。x64 のみです。音声ポリシー API 自体は Windows 10 1803 以降に存在します（`docs/audio-policy-api.md`）。
+アプリの実行下限として `SupportedOSPlatformVersion=10.0.17763.0`（Windows 10 1809）を指定し、x64 向けに配布しています。非公開 API の Windows 10 での動作は未検証です。
 
 ## 技術スタックと、その選定理由
 
@@ -54,7 +54,7 @@ src/
     Audio/                        … Core Audio の列挙・セッション・音量・ミュート
       Interop/AudioInterop.cs     … COM インターフェース定義（手書き）
     Routing/                      … 出力先の「記録」（AudioPolicyConfig）
-    Watching/                     … 監視ループと、適用判断の純粋関数
+    Watching/                     … 監視ループと、状態更新を含む適用判断
     Configuration/                … 設定の読み書き・旧形式の取り込み・移行
     Packaging/AppIdentity.cs      … パッケージ ID の抽象化
     Startup/                      … 自動起動の抽象化（レジストリ実装）
@@ -68,12 +68,12 @@ src/
 flowchart LR
   subgraph App["GameAudioManager.App (WPF)"]
     VM[MainViewModel]
-    DCW[DeviceChangeWatcher<br/>message-only window]
+    DCW[DeviceChangeWatcher<br/>message-only window・通知は要検証]
     TRAY[NotifyIcon]
   end
   subgraph Core["GameAudioManager.Core"]
     W[WatcherService<br/>polling timer]
-    RE[RoutingEngine<br/>pure decision]
+    RE[RoutingEngine<br/>状態更新と判定]
     DEV[CoreAudioDeviceService]
     SES[CoreAudioSessionService]
     ROUT[AudioPolicyConfigRoutingService<br/>vtable call]
@@ -82,7 +82,7 @@ flowchart LR
   REG[("HKCU<br/>DefaultEndpoint")]
 
   TRAY --> VM
-  DCW -- WM_DEVICECHANGE --> VM
+  DCW -. WM_DEVICECHANGE を処理 .-> VM
   VM -- 変更通知 --> W
   W -- Decide() --> RE
   W --> SES
@@ -101,17 +101,17 @@ flowchart LR
 1. `WatcherService` のタイマーが `WatchIntervalSeconds`（1〜3600 秒にクランプ、`src/GameAudioManager.Core/Watching/WatcherService.cs:163`）で発火
 2. ルール対象プロセスの一覧を取り、各プロセスの識別子を `"{pid}:{StartTime.ToUniversalTime().Ticks}"` で作る（同 `:271`）
 3. デバイス一覧を取得し、`RoutingEngine.Decide(...)` に丸ごと渡す
-4. `Decide` は「今回は何もしない / 記録する / 再適用する」を返すだけの**純粋関数**
+4. `Decide` は渡された状態を更新しながら、「今回は何もしない / 記録する / 再適用する」を判定
 5. 適用が必要なら `AudioPolicyConfigRoutingService` が OS に記録
 6. 結果を `MainViewModel` に返し、UI スレッドへマーシャリングして表示
 
-`Decide` が純粋関数なので、**OS もデバイスもプロセスも無しでテストできます**。これがテスト戦略の土台です。
+`Decide` は `AppWatchState` を変更するため純粋関数ではありません。一方で、OSやデバイスを直接呼び出さず、渡された状態と入力から判定するため、音声デバイスなしでテストできます。
 
 ## 実装のこだわり
 
 ### 1. 公開 API が無いなら vtable を叩く — ただしオフセットは実測で確定させる
 
-Windows には「このアプリの音はこのデバイスへ」を設定する**公開 API がありません**。現実的な唯一の経路が、非公開の `Windows.Media.Internal.AudioPolicyConfig` です。EarTrumpet と SoundVolumeView も同じ経路を使っている、と `docs/audio-policy-api.md` に記録しています。
+アプリ単位の既定出力先を永続化する公開 API は、調査した範囲では見つかっていません。このアプリは非公開の `Windows.Media.Internal.AudioPolicyConfig` を使います。EarTrumpet と SoundVolumeView も同じ経路を使うと `docs/audio-policy-api.md` に記録しています。
 
 このアプリは `Windows.Media.Internal.AudioPolicyConfig` のアクティベーションファクトリを取得し、**vtable を直接インデックスして**メソッドを呼んでいます。
 
@@ -157,10 +157,10 @@ PlatformNotSupportedException: Marshalling as IInspectable is not supported in t
 だから検証は「戻り値」ではなく「**副作用**」で行いました。
 
 - レジストリ `HKCU\Software\Microsoft\Multimedia\Audio\DefaultEndpoint` に 3 ロール分（`000_000` / `001_000` / `002_000`）書かれたか
-- UI から実行して、実際に対象アプリのセッションが移動したか
+- UI から実行した後、対象アプリの新しい音声セッションが指定先に作られるか
 - リセットで既定に戻るか
 
-この「戻り値ではなく副作用で確かめる」という原則は、`SetPersistedDefaultAudioEndpoint` が **`Console` / `Multimedia` / `Communications` の 3 ロール全部に書く**必要があることにも現れています。1 つでも失敗したら全体を失敗として扱います。
+実装は `Console` / `Multimedia` / `Communications` の3ロールに順に書き込みます。あるPIDで途中のロールが失敗すると、そのPIDの処理を失敗として打ち切ります。ただし、それ以前の書き込みはロールバックしません。複数PIDのうち1件でも全ロールに成功すれば、全体の `Recorded` は `true` になります。
 
 ```csharp
 // 同 :319 付近
@@ -174,14 +174,14 @@ foreach (var role in new[] { ERole.Console, ERole.Multimedia, ERole.Communicatio
 #### その他の実測で分かったこと
 
 - **デバイス ID は完全な形式でなければならない**。短い ID を渡すと `E_INVALIDARG (0x80070057)`。必要なのは `\\?\SWD#MMDEVAPI#<id>#{e6327cad-dcec-4949-ae8a-991e976a79d2}` の形（`同 :277` の `BuildEndpointPath`）。
-- **OS ごとに IID が違う**。Windows 11 21H2 以降は `ab3d4648-e242-459f-b02f-541c70306324`、それ以前は `2a59116d-6c4f-45e0-a74f-707e3fef9258`。前者で失敗したら後者へフォールバックします（`同 :390`）。
-- **取得系は使えない**。`GetPersistedDefaultAudioEndpoint` は書き込み成功後でも**空の HSTRING** を返します。つまり「いま何が設定されているか」を OS に聞く手段が無い。だからこのアプリは、**自分が保存した設定を正とする**設計にしています。取得できなかったことを「設定されていない」と解釈して上書きすると、ユーザーの設定を壊すので、`null` を返して判断を放棄します。
+- **IID のフォールバック**。実装は `ab3d4648-e242-459f-b02f-541c70306324` を試し、失敗した場合は `2a59116d-6c4f-45e0-a74f-707e3fef9258` を試します（`同 :390`）。実測した Windows 11 build 26300 では前者が成功しました。後者の経路は他のビルドで未検証です。
+- **読み取り結果が空になる場合がある**。実測した Windows 11 build 26300 では、書き込み成功後も `GetPersistedDefaultAudioEndpoint` が空の HSTRING を返しました。実装は読み取れない場合に `null` を返し、UI はアプリが保存した設定を表示します。OS 側の実際の設定とアプリの表示が一致する保証はありません。
 
-この「読めない API は読まない」という割り切りが、後述の状態機械の必要性にも繋がっています。
+読み取り結果だけでは状態を確定できないため、アプリは自身の設定と監視中の状態を別に保持します。
 
 ### 2. 「記録された」と「反映された」を分ける
 
-`SetPersistedDefaultAudioEndpoint` は**ポリシーを記録するだけ**です。いま鳴っているセッションを即座に動かすわけではありません。実際に効くのは、そのアプリの音声セッションが**作り直されたとき**です。
+Windows 11 build 26300 での検証では、`SetPersistedDefaultAudioEndpoint` で記録しても、再生中のセッションは移動しませんでした。対象アプリが次に音声セッションを作ったときに、指定した出力先が反映されました。
 
 この非対称性を無視すると、「設定したのに音が出てるスピーカーが変わらない」というバグになります。そこで結果の型に、この区別をそのまま持たせました。
 
@@ -192,7 +192,7 @@ public sealed record RoutingResult(bool Recorded, bool AppliedToLiveSession, str
 
 「記録はできたが、いまのセッションには反映されていない」を**正常な状態として表現できる**のがポイントです。UI もそれに応じたメッセージを出し分けます。
 
-そして監視ループ側は、「記録した」を「反映された」と勘違いしないように、適用状態を明示的に持ちます。
+監視ループ側も適用状態を保持します。ただし、ここでの `Applied` はライブセッションの移動確認ではありません。`Recorded` が `true` の場合に設定される、監視側の再適用判断用の状態です。
 
 ```csharp
 // src/GameAudioManager.Core/Watching/RoutingEngine.cs:47
@@ -233,11 +233,11 @@ if (state.ProcessIdentity != processIdentity
 $"{process.Id}:{process.StartTime.ToUniversalTime().Ticks}"
 ```
 
-**この設計の効能**: `Decide` が純粋関数なので、上表の全行がユニットテストで固定できます。実際 `RoutingEngineTests.cs` に 12 件のテストがあり、OS もデバイスも不要です。
+状態と判断を切り分けることで、上表の条件を音声デバイスなしのユニットテストで確認できます。`RoutingEngineTests.cs` には 12 件のテストがあります。
 
 ### 3. COM 相互運用を手書きする
 
-`AudioInterop.cs` は約 220 行の手書き COM 定義です。ライブラリ（NAudio など）を使わなかった理由は、**このアプリが必要とする範囲が狭く、かつ失敗の扱いを自分で握りたかった**からです。実際に踏んだ罠を4つ挙げます。
+`AudioInterop.cs` には手書きの COM 定義があります。NAudio などを採用しなかった理由について、比較した記録は確認できていません。実装から確認できる注意点を挙げます。
 
 **(a) すべてのメソッドに `[PreserveSig]` を付ける**
 
@@ -259,16 +259,16 @@ $"{process.Id}:{process.StartTime.ToUniversalTime().Ticks}"
 
 **(d) デバイス変更の通知は `SystemEvents` を使わない**
 
-このリポジトリの記録では、`Microsoft.Win32.SystemEvents.DeviceChange` は .NET Framework には存在するが .NET には引き継がれなかった、と説明しています（`src/GameAudioManager.App/DeviceChangeWatcher.cs:9-12`）。そこで **メッセージ専用ウィンドウ**を作り、`WM_DEVICECHANGE` を直接受けます。
+`DeviceChangeWatcher` は、メッセージ専用ウィンドウを作成し、受け取った `WM_DEVICECHANGE` を処理する実装です（`src/GameAudioManager.App/DeviceChangeWatcher.cs:14-41`）。
 
 ```csharp
 // src/GameAudioManager.App/DeviceChangeWatcher.cs:14,27
 internal sealed class DeviceChangeWatcher : NativeWindow, IDisposable
 ...
-Parent = new IntPtr(-3), // HWND_MESSAGE: receive broadcasts, never shown
+Parent = new IntPtr(-3), // HWND_MESSAGE を親に指定
 ```
 
-`HWND_MESSAGE` のウィンドウは画面に出ず、ブロードキャストだけ受け取れます。これで「デバイスが抜き差しされたら即座に状態を作り直す」を、ポーリング周期を待たずに実現しています。
+ただし、[Microsoft のドキュメント](https://learn.microsoft.com/en-us/windows/win32/winmsg/window-features#message-only-windows)によると、メッセージ専用ウィンドウはブロードキャストを受信しません。実装コメントの「ブロードキャストを受信する」という説明と食い違うため、デバイスの抜き差しが即時に通知されるとは断定できません。ポーリングは別途実装されていますが、通知の到達経路は実機で検証する必要があります。
 
 ### 4. ポータブル版と MSIX 版で同じコードを通す
 
@@ -312,7 +312,7 @@ private static IStartupRegistration CreateStartupRegistration(AppIdentity identi
 
 ポータブル版から MSIX 版へ移ると、`%LOCALAPPDATA%\GameAudioManager\settings.json` は `LocalState` に移ります。初回起動時に**既存設定が無い場合だけ**取り込みます（`SettingsMigration.ImportIfMissing`）。上書きも削除もしません。
 
-なお、MSIX のファイル仮想化は「既に存在するフォルダは実パスへ、新規フォルダは `LocalCache` へ」という挙動をします。つまり**アップグレードと新規インストールで保存先が変わり得る**。これを避けるため、あえて `LocalState` を明示的に選んでいます。この挙動は `docs/msix-verification.md` に実測として残しています。
+検証環境では、既存フォルダへの書き込みは実パスに、新規フォルダへの書き込みは `LocalCache` に保存されたと記録されています。条件によって保存先が変わる可能性を避けるため、`LocalState` を明示的に選んでいます。これは該当環境での実測であり、あらゆる MSIX の一般則としては扱いません。
 
 ## スレッドと UI
 
@@ -374,9 +374,9 @@ try { ... } finally { IsBusy = false; }
 
 未対応 OS では「設定できない」ではなく「この機能は使えません」と UI に出します。`IRoutingCapability` で能力を返し、UI はそれを見て表示を変える。例外を投げて握りつぶすより、状態として表現するほうが UI が素直になります。
 
-**(3) 副作用の検証は PowerShell テストへ**
+**(3) リポジトリの構成も検査する**
 
-「レジストリに書かれたか」「設定ファイルが実際にできたか」といった副作用は、C# のユニットテストではなく `tests/` 配下の Pester テストで確認しています。`tests/repo-layout.tests.ps1` のような「リポジトリの規約を守っているか」を見るテストもあります。地味ですが、人間がレビューで見落とす類の崩れを機械的に止められます。
+`tests/repo-layout.tests.ps1` などの PowerShell テストは、リポジトリの構成や規約を検査します。OS の音声ルーティングによる実際の副作用は、これらとは別に手動検証の記録で確認しています。
 
 ## 性能の実測
 
@@ -386,9 +386,9 @@ try { ... } finally { IsBusy = false; }
 | --- | --- | --- |
 | ウィンドウ表示・60 秒 | 2.1 % | 276 → 271 MB |
 | トレイに格納・60 秒 | 2.03 % | 273 → 269 MB |
-| 最適化後（非起動アプリのセッション列挙を省略） | 1.88 % | 261 → 266 MB |
+| 最適化後として記録されたトレイ格納時 | 1.88 % | 261 → 266 MB |
 
-常駐アプリとしては CPU 2 % 前後は**軽いとは言えません**。監視間隔 5 秒で毎回プロセス一覧を走査しているためです。最適化で 2.1 % → 1.88 % まで下がりましたが、根本的には「短い間隔で全プロセスを見る」構造のコストです。
+この測定では、1コア基準で CPU を約 2 % 使用しました。測定条件は1ルール、各60秒で、表示中の 2.1 % とトレイ格納後の最適化後 1.88 % は条件が異なります。内訳は計測されておらず、この差の原因を特定することはできません。なお、参照コミットの `BuildStatuses` は起動していないルールでも `GetMuteSummary` を呼ぶため、性能記録にある最適化の説明とは一致していません。再測定と実装の確認が必要です。
 
 **測っていないこと**（記事として正直に書いておきます）:
 
@@ -397,17 +397,17 @@ try { ... } finally { IsBusy = false; }
 - ゲーム起動時のスパイク
 - 長時間（数日）稼働でのメモリリーク
 
-どれも「たぶん大丈夫」ですが、**測っていないので断定しません**。
+これらについては、測定していないため影響を判断できません。
 
 ## 制約と既知の問題
 
-**OS バージョン**。実測できたのは Windows 11 build 26300 のみ。Windows 11 21H2 以降 / それ以前 / Windows 10 は「IID が存在するはず」という想定で、フォールバックを実装してあるが未検証。音声ポリシー API の IID は Windows 10 1803 以降に存在するという記録で、それより前は非対応です（アプリの実行下限は 1809 なので、1803〜1808 は実質対象外）。
+**OS バージョン**。音声ルーティングの実測は Windows 11 build 26300 に限られます。別の Windows 11 ビルドや Windows 10 での動作、IID のフォールバックは未検証です。アプリが指定する実行下限は Windows 10 1809 ですが、そのバージョンでの動作を確認したという意味ではありません。
 
-**取得系 API が使えない**。前述のとおり `GetPersistedDefaultAudioEndpoint` は空を返すため、「OS に聞いて同期する」ことができません。アプリの設定ファイルが唯一の真実です。設定ファイルを消すと、OS 側には前のポリシーが残ったままになります。
+**取得結果の制約**。実測環境では `GetPersistedDefaultAudioEndpoint` が空を返しました。アプリは保存した設定を表示するため、外部で変更された OS 側の設定とは食い違う場合があります。設定ファイルを消しても、OS 側のポリシーが自動的に消えるとは限りません。
 
-**MSIX の WACK**。Windows App Certification Kit は総合 PASS（24 テスト）ですが、任意テストの「ブロック済みの実行可能ファイル」だけ FAIL します。自己完結 .NET バンドルが `CreateProcessW` / `ShellExecuteW` の参照文字列 `bash` / `Reg` などを含むための**誤検知**で、アプリはこれらを起動しません。ただし Store 審査で説明を求められる可能性はあります。
+**MSIX の WACK**。2026年11月29日の Windows App Certification Kit の記録は総合 PASS（24 テスト）ですが、任意テストの「ブロック済みの実行可能ファイル」は FAIL でした。記録では自己完結 .NET バンドルに含まれる参照を検出した可能性を挙げていますが、誤検知と確定せず、レポートを確認したうえで Store 審査に臨む必要があります。
 
-**Store ポリシーのリスク**。Microsoft Store ポリシー 10.2.8 は「文書化されていない、またはサポートされていない方法での API 使用」を禁じています。このアプリは明示的にその領域を使っています。同じ API を使うアプリ（EarTrumpet など）は Store で配布されていますが、**審査結果は未確定**です。配布戦略としては、自己完結 EXE を主、MSIX を従に置いています。
+**Store ポリシーのリスク**。[Microsoft Store Policies 10.2.8](https://learn.microsoft.com/en-us/windows/apps/publish/store-policies) は、Windows の設定やユーザー体験の変更について、サポートされた方法とユーザーの同意を求めています。未文書化または非サポート API の非サポートな使い方も対象に含まれます。このアプリの審査結果は未確定であり、提出時点のポリシーを確認する必要があります。
 
 **同時実行**。ポータブル版と MSIX 版は別プロセスとして同時に起動できてしまいます（ミューテックス名が違うため）。同じチャネルの二重起動は1プロセスに抑えていますが、異なるチャネル間は止めていません。
 
@@ -416,9 +416,9 @@ try { ... } finally { IsBusy = false; }
 | 選択肢 | 採らなかった理由 |
 | --- | --- |
 | `IPolicyConfig` を使う | こちらも非公開で、OS バージョンによって IID と vtable が動く（推測を含む）。`AudioPolicyConfig` のほうが対象範囲が狭く、必要な2メソッドだけ叩ける |
-| 公開 API だけで実現 | 存在しない。既定デバイスの変更はできるが、アプリ単位はできない |
-| NAudio などのライブラリ | 列挙・音量・ミュートは賄えるが、出力先の記録は結局自前。失敗の扱いを握るため、必要な範囲だけ手書きした |
-| `IMMNotificationClient` でイベント駆動 | デバイス変更は拾えるが、**ゲームの起動とセッション生成は確実に通知されない**。結局ポーリングが必要になる。ポーリング1本に絞ったほうが状態の見通しが良い |
+| 公開 API だけで実現 | アプリ単位の既定出力先を永続化する公開 API は調査範囲で見つかっていない |
+| NAudio などのライブラリ | 音声操作に利用できる可能性があるが、採否の比較記録は未確認 |
+| `IMMNotificationClient` でデバイスを監視 | デバイス変更の通知と、ゲーム起動・セッション生成の検知は別に考える必要がある。現実装ではプロセスをポーリングしている |
 | 監視を別プロセスに分離 | プロセス間同期と死活管理のコストが増える。トレイ常駐でプロセスは元々生き続けるので、分ける利点が無い |
 | WinUI 3 | トレイ常駐の仕組みが標準で無く、`NotifyIcon` 相当を自前で作る必要がある（推測を含む） |
 | Avalonia | クロスプラットフォーム化の利点が無い。このアプリは Windows の COM に全面的に依存している（推測を含む） |
@@ -439,11 +439,13 @@ try { ... } finally { IsBusy = false; }
 - `startupTask` 拡張が `<Application>` 内でなければ `makeappx` が `C00CE014` で失敗すること
 - 92 件のテストがデバイス無しで通ること
 - 上記の性能値
-- WACK の総合 PASS と、任意テスト1件の FAIL（誤検知）
+- WACK の総合 PASS と、任意テスト1件の FAIL
 
 **未検証**
 
-- Windows 11 21H2 以外のビルド、Windows 10 での動作
+- Windows 11 build 26300 以外のビルド、Windows 10 での動作
+- デバイス変更通知の到達経路と即時反映
+- WACK の任意テスト FAIL が誤検知であるか
 - 監視間隔を変えたときの性能
 - ルール多数時の挙動、長時間稼働でのリーク
 - Microsoft Store の審査結果
@@ -456,7 +458,7 @@ try { ... } finally { IsBusy = false; }
 
 ## おわりに
 
-このアプリで面白かったのは、**OS が「記録」と「反映」を分けている**という事実が、そのまま設計の中心になったことです。「設定した」と「効いた」は違う。それを型と状態機械で表現すると、テストも UI も自然に素直になりました。
+実測環境では、OS に設定を記録したことと、再生中の音声に反映されたことは別でした。結果の型でこの違いを表し、監視側では再適用の判断に使う状態を保持しています。
 
 もう1つは、**未公開 API を触るときは戻り値ではなく副作用で確かめる**という原則です。`S_OK` を返しながら何もしていない呼び出しは、いちばん危険な失敗です。
 
